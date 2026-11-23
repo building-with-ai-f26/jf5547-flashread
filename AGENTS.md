@@ -19,6 +19,7 @@
 - `docs/assets/posthog-events.png` — real PostHog Activity screenshot from Build 2.
 - `app/media/home.mp4` — homepage video served by the local app.
 - `AGENTS.md` — this file.
+- `SECURITY.md` — Build 3 security audit write-up.
 - `README.md` — how to run the app.
 - `.env.example` — names the OpenRouter variable. The real `.env` is gitignored.
 - `journal/`, `Intent.md`, `Plan.md` — optional notes, not the hand-in.
@@ -52,6 +53,29 @@ Scanned or outlined PDFs produce no words. Multi-column pages may extract out of
 1. **Plan before coding:** Before touching multiple files, propose a brief plan and wait for approval.
 2. **Small batches:** Make small, focused changes that can be reviewed and explained by a human in a single Pull Request.
 3. **Explainability:** Avoid unnecessary abstractions or dependencies. Help the human builder understand the main components, what changed, why it matters, what could break, and how it was checked.
-4. **Verify changes:** Run relevant checks. For a reproducible logic bug, use a failing test to demonstrate the fix when practical. Record manual checks and known limitations; follow the selected Build 4 evaluation track.
+4. **Verify changes:** Run relevant checks. For a reproducible logic bug, use a failing test to demonstrate the fix when practical. Record manual checks and known limitations; follow the selected Build 4 evaluation track. Do not invent test results or claim something was verified until it was actually checked.
 5. **Zero secrets in code:** Never hardcode secret API keys. `OPENROUTER_API_KEY` stays in `.env`. The PostHog value in the HTML files is the public project token and is supposed to be there.
 6. **Stop when looping:** If a fix fails twice in a row, stop, summarize what failed, and ask the human before trying a third approach.
+7. **Real agent mistake → rule:** An early Build 1 test PDF was malformed and cut off the last word, which looked like an app bug until the fixture was fixed. Never treat a failing demo as a product defect until the test input itself has been checked. Prefer a valid text PDF (or the sample under `app/media/`) over a hand-built binary when verifying extraction.
+
+## 9. Ask me first
+Do not do these without John saying yes in the chat:
+
+- Delete data, wipe folders, or change anything that looks like a database or backup.
+- Commit, print, rotate, or paste API keys, `.env` contents, tokens, or permission changes.
+- Spend money: paid API calls beyond a single manual check John requested, buying credits, or raising provider limits.
+- Destructive git: `push --force`, hard reset, rewrite history, or change repo permissions / GitHub Pages settings.
+- Deploy or push to `main` / production unless John asked for that push in the same turn.
+
+## 10. Shipping (deploy to GitHub Pages)
+Public hosting is **GitHub Pages** from branch `main`, folder `/docs`. There is no Render/Vercel/Streamlit app and no production database.
+
+1. If the local reader changed, copy `app/index.html` to `docs/demo/index.html` (and keep `docs/demo/media/` in sync when media changes). Public AI buttons must keep the `github.io` guard so they do not call a backend.
+2. Update `docs/index.html` (PRD / build log) and `SECURITY.md` when the audit or hosting story changes.
+3. From the repository root, commit only the intended files. Never stage `.env`.
+4. Push to `main`: `git push origin main`.
+5. Wait for the Pages build, then open:
+   - https://building-with-ai-f26.github.io/jf5547-flashread/
+   - https://building-with-ai-f26.github.io/jf5547-flashread/demo/
+6. Smoke-check: Product Page loads, **See the Product** goes to the demo, sample or uploaded PDF can Speed Read on a phone-sized viewport. Confirm PostHog still loads (`phc_` public token). Summary / podcast / quiz on the demo should explain that AI stays local.
+7. Record what was checked in the Build log. Link details in `SECURITY.md`.

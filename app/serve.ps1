@@ -27,6 +27,10 @@ $maxChunks = 3
 $quizChars = 12000
 $podcastChars = 12000
 $maxScriptChars = 2800
+# Local AI routes can spend OpenRouter credits. Cap bursts so a stuck loop cannot burn the key.
+$aiWindowSeconds = 60
+$aiMaxPerWindow = 10
+$script:aiCallTimes = New-Object System.Collections.Generic.List[datetime]
 
 $types = @{
   ".html" = "text/html; charset=utf-8"
@@ -263,6 +267,22 @@ function Require-Key($stream) {
     return $null
   }
   return $apiKey
+}
+
+function Allow-AiCall($stream) {
+  $now = Get-Date
+  $cutoff = $now.AddSeconds(-$aiWindowSeconds)
+  while ($script:aiCallTimes.Count -gt 0 -and $script:aiCallTimes[0] -lt $cutoff) {
+    $script:aiCallTimes.RemoveAt(0)
+  }
+  if ($script:aiCallTimes.Count -ge $aiMaxPerWindow) {
+    Send-Json $stream "429 Too Many Requests" @{
+      error = "Too many AI requests in the last minute. Wait a moment, then try again."
+    }
+    return $false
+  }
+  $script:aiCallTimes.Add($now)
+  return $true
 }
 
 function Handle-Summarize($stream, [string]$body) {
@@ -621,15 +641,10 @@ try {
         continue
       }
 
-      if ($request.Method -eq "POST" -and $request.Path -eq "/api/summarize") {
-        Handle-Summarize $stream $request.Body
-        continue
-      }
-      if ($request.Method -eq "POST" -and $request.Path -eq "/api/quiz") {
-        Handle-Quiz $stream $request.Body
-        continue
-      }
-      if ($request.Method -eq "POST" -and $request.Path -eq "/api/podcast") {
+      if ($request.Method -eq "POST" -and ($request.Path -eq "/api/summarize" -or $request.Path -eq "/api/quiz" -or $request.Path -eq "/api/podcast")) {
+        if (-not (Allow-AiCall $stream)) { continue }
+        if ($request.Path -eq "/api/summarize") { Handle-Summarize $stream $request.Body; continue }
+        if ($request.Path -eq "/api/quiz") { Handle-Quiz $stream $request.Body; continue }
         Handle-Podcast $stream $request.Body
         continue
       }
@@ -644,6 +659,12 @@ try {
       $relative = $path.TrimStart("/").Replace("/", [System.IO.Path]::DirectorySeparatorChar)
       $file = [System.IO.Path]::GetFullPath((Join-Path $root $relative))
       $rootPrefix = $root.TrimEnd("\") + "\"
+
+      $ext = [System.IO.Path]::GetExtension($file).ToLower()
+      if ($ext -eq ".ps1" -or $ext -eq ".env") {
+        Send $stream "404 Not Found" "text/plain; charset=utf-8" ([System.Text.Encoding]::ASCII.GetBytes("Not found"))
+        continue
+      }
 
       if ($file.StartsWith($rootPrefix, [System.StringComparison]::OrdinalIgnoreCase) -and (Test-Path -LiteralPath $file -PathType Leaf)) {
         Send-File $stream $file $request.RangeStart $request.RangeEnd
