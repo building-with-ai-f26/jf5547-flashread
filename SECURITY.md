@@ -26,7 +26,7 @@
    Added a Shipping section and an Ask-me-first list in `AGENTS.md` (push/deploy, keys, spend, destructive git/data commands).
 
 5. **Spending caps and rate limits**  
-   Public GitHub Pages has no paid API routes. Local AI routes now return **429** after 10 AI POSTs in 60 seconds. John should keep a monthly spend cap on the OpenRouter account in the provider dashboard (manual account setting; not stored in this repo).
+   Public GitHub Pages has no paid API routes. Local AI routes now return **429** after 10 AI POSTs in 60 seconds. John set a **$25** monthly spend cap on the OpenRouter account (provider dashboard setting; not stored as a secret in this repo).
 
 6. **Dependency audit**  
    No `package.json` and no Python packages. There is nothing for `npm audit` or `pip-audit` to scan. PDF.js and PostHog load from CDNs in the browser.
@@ -64,13 +64,13 @@
 1. Local AI routes are still unauthenticated by design (personal laptop only). Anyone or any script on the same machine can call them while `serve.ps1` is running, subject to the new rate limit. Stop the server when not demoing.
 2. PDF.js is loaded from cdnjs without Subresource Integrity.
 3. Quiz answers are returned to the browser for client-side scoring (integrity, not secret leakage).
-4. OpenRouter monthly spend cap must be set in the OpenRouter account UI; this repo cannot verify that setting.
+4. OpenRouter monthly spend cap is set to **$25** in the OpenRouter account UI (John reported November 23, 2026). This repo cannot re-read that dashboard setting later.
 5. No classmate phone walkthrough was re-run as part of this November 23 write-up; the public demo was already serving HTTP 200 after earlier Build 3 commits.
 
 ---
 
 ## Manual actions for John (outside the repo)
 
-- [ ] Confirm an OpenRouter monthly spending cap in the OpenRouter dashboard.
+- [x] OpenRouter monthly spending cap set to $25.
 - [ ] Do not commit `.env`.
 - [ ] After pushing, open the live Product Page and demo on a phone and walk through Speed Read once.

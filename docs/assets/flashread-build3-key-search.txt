@@ -1,0 +1,52 @@
+﻿FlashRead Build 3 — security test (no AI, no database on public site)
+Date: 2026-11-23
+Test: secret key search on live site + repository
+
+LIVE: https://building-with-ai-f26.github.io/jf5547-flashread/
+  sk-or-v1- : 0 matches
+  sk-ant- : 1 matches
+  sk-proj- : 1 matches
+  sk_live_ : 1 matches
+  service_role : 1 matches
+  sb_secret_ : 1 matches
+  real OpenRouter key value: none
+  phc_ (public PostHog token, expected): 3
+
+LIVE: https://building-with-ai-f26.github.io/jf5547-flashread/demo/
+  sk-or-v1- : 0 matches
+  sk-ant- : 0 matches
+  sk-proj- : 0 matches
+  sk_live_ : 0 matches
+  service_role : 0 matches
+  sb_secret_ : 0 matches
+  real OpenRouter key value: none
+  phc_ (public PostHog token, expected): 1
+
+REPO search (tracked files via git grep patterns):
+  sk-or-v1- : HIT
+    SECURITY.md:45:| Committed repo | Only placeholder `sk-or-v1-replace-with-your-key` in `.env.example`. Real `.env` is ignored. |
+  sk-ant- : HIT
+    SECURITY.md:17:   Searched the repository and the live Product Page / demo HTML for secret key patterns: `sb_secret_`, `service_role`, `sk-or-`, `sk-ant-`, `sk-proj-`, `sk_live_`, and real OpenRouter keys. Confirmed `.env` is gitignored and not tracked.
+    SECURITY.md:43:| Live Product Page HTML | No `sk-or-`, `sk-ant-`, `sk-proj-`, `sk_live_`, `service_role`, or `sb_secret_`. `OPENROUTER_API_KEY` appears only as documentation text (variable name), not a key value. PostHog `phc_…` is present and is the public project token. |
+    docs/index.html:333:          <li><strong>Security &amp; shipping (November 23):</strong> Beginner-lane audit for a public site with no AI routes and no database. Searched the live Product Page and demo HTML plus the repo for <code>sk-or-</code>, <code>sk-ant-</code>, <code>sk-proj-</code>, <code>sk_live_</code>, <code>service_role</code>, and <code>sb_secret_</code>: no secret keys found (PostHog <code>phc_</code> only, as expected). <code>.env</code> remains gitignored. Added local AI rate limiting (429 after 10 POSTs / 60s) and blocked serving <code>.ps1</code>/<code>.env</code> from the static handler. Wrote <code>SECURITY.md</code>. Updated <code>AGENTS.md</code> with Shipping steps, an Ask-me-first list, and a rule from the Build 1 malformed test-PDF mistake. No <code>npm audit</code>/<code>pip-audit</code> because there are no installed app packages. OpenRouter monthly spend cap is set to <strong>$25</strong> (John, November 23).</li>
+  sk-proj- : HIT
+    SECURITY.md:17:   Searched the repository and the live Product Page / demo HTML for secret key patterns: `sb_secret_`, `service_role`, `sk-or-`, `sk-ant-`, `sk-proj-`, `sk_live_`, and real OpenRouter keys. Confirmed `.env` is gitignored and not tracked.
+    SECURITY.md:43:| Live Product Page HTML | No `sk-or-`, `sk-ant-`, `sk-proj-`, `sk_live_`, `service_role`, or `sb_secret_`. `OPENROUTER_API_KEY` appears only as documentation text (variable name), not a key value. PostHog `phc_…` is present and is the public project token. |
+    docs/index.html:333:          <li><strong>Security &amp; shipping (November 23):</strong> Beginner-lane audit for a public site with no AI routes and no database. Searched the live Product Page and demo HTML plus the repo for <code>sk-or-</code>, <code>sk-ant-</code>, <code>sk-proj-</code>, <code>sk_live_</code>, <code>service_role</code>, and <code>sb_secret_</code>: no secret keys found (PostHog <code>phc_</code> only, as expected). <code>.env</code> remains gitignored. Added local AI rate limiting (429 after 10 POSTs / 60s) and blocked serving <code>.ps1</code>/<code>.env</code> from the static handler. Wrote <code>SECURITY.md</code>. Updated <code>AGENTS.md</code> with Shipping steps, an Ask-me-first list, and a rule from the Build 1 malformed test-PDF mistake. No <code>npm audit</code>/<code>pip-audit</code> because there are no installed app packages. OpenRouter monthly spend cap is set to <strong>$25</strong> (John, November 23).</li>
+  sk_live_ : HIT
+    SECURITY.md:17:   Searched the repository and the live Product Page / demo HTML for secret key patterns: `sb_secret_`, `service_role`, `sk-or-`, `sk-ant-`, `sk-proj-`, `sk_live_`, and real OpenRouter keys. Confirmed `.env` is gitignored and not tracked.
+    SECURITY.md:43:| Live Product Page HTML | No `sk-or-`, `sk-ant-`, `sk-proj-`, `sk_live_`, `service_role`, or `sb_secret_`. `OPENROUTER_API_KEY` appears only as documentation text (variable name), not a key value. PostHog `phc_…` is present and is the public project token. |
+    docs/index.html:333:          <li><strong>Security &amp; shipping (November 23):</strong> Beginner-lane audit for a public site with no AI routes and no database. Searched the live Product Page and demo HTML plus the repo for <code>sk-or-</code>, <code>sk-ant-</code>, <code>sk-proj-</code>, <code>sk_live_</code>, <code>service_role</code>, and <code>sb_secret_</code>: no secret keys found (PostHog <code>phc_</code> only, as expected). <code>.env</code> remains gitignored. Added local AI rate limiting (429 after 10 POSTs / 60s) and blocked serving <code>.ps1</code>/<code>.env</code> from the static handler. Wrote <code>SECURITY.md</code>. Updated <code>AGENTS.md</code> with Shipping steps, an Ask-me-first list, and a rule from the Build 1 malformed test-PDF mistake. No <code>npm audit</code>/<code>pip-audit</code> because there are no installed app packages. OpenRouter monthly spend cap is set to <strong>$25</strong> (John, November 23).</li>
+  service_role : HIT
+    SECURITY.md:17:   Searched the repository and the live Product Page / demo HTML for secret key patterns: `sb_secret_`, `service_role`, `sk-or-`, `sk-ant-`, `sk-proj-`, `sk_live_`, and real OpenRouter keys. Confirmed `.env` is gitignored and not tracked.
+    SECURITY.md:43:| Live Product Page HTML | No `sk-or-`, `sk-ant-`, `sk-proj-`, `sk_live_`, `service_role`, or `sb_secret_`. `OPENROUTER_API_KEY` appears only as documentation text (variable name), not a key value. PostHog `phc_…` is present and is the public project token. |
+    docs/index.html:333:          <li><strong>Security &amp; shipping (November 23):</strong> Beginner-lane audit for a public site with no AI routes and no database. Searched the live Product Page and demo HTML plus the repo for <code>sk-or-</code>, <code>sk-ant-</code>, <code>sk-proj-</code>, <code>sk_live_</code>, <code>service_role</code>, and <code>sb_secret_</code>: no secret keys found (PostHog <code>phc_</code> only, as expected). <code>.env</code> remains gitignored. Added local AI rate limiting (429 after 10 POSTs / 60s) and blocked serving <code>.ps1</code>/<code>.env</code> from the static handler. Wrote <code>SECURITY.md</code>. Updated <code>AGENTS.md</code> with Shipping steps, an Ask-me-first list, and a rule from the Build 1 malformed test-PDF mistake. No <code>npm audit</code>/<code>pip-audit</code> because there are no installed app packages. OpenRouter monthly spend cap is set to <strong>$25</strong> (John, November 23).</li>
+  sb_secret_ : HIT
+    SECURITY.md:17:   Searched the repository and the live Product Page / demo HTML for secret key patterns: `sb_secret_`, `service_role`, `sk-or-`, `sk-ant-`, `sk-proj-`, `sk_live_`, and real OpenRouter keys. Confirmed `.env` is gitignored and not tracked.
+    SECURITY.md:43:| Live Product Page HTML | No `sk-or-`, `sk-ant-`, `sk-proj-`, `sk_live_`, `service_role`, or `sb_secret_`. `OPENROUTER_API_KEY` appears only as documentation text (variable name), not a key value. PostHog `phc_…` is present and is the public project token. |
+    docs/index.html:333:          <li><strong>Security &amp; shipping (November 23):</strong> Beginner-lane audit for a public site with no AI routes and no database. Searched the live Product Page and demo HTML plus the repo for <code>sk-or-</code>, <code>sk-ant-</code>, <code>sk-proj-</code>, <code>sk_live_</code>, <code>service_role</code>, and <code>sb_secret_</code>: no secret keys found (PostHog <code>phc_</code> only, as expected). <code>.env</code> remains gitignored. Added local AI rate limiting (429 after 10 POSTs / 60s) and blocked serving <code>.ps1</code>/<code>.env</code> from the static handler. Wrote <code>SECURITY.md</code>. Updated <code>AGENTS.md</code> with Shipping steps, an Ask-me-first list, and a rule from the Build 1 malformed test-PDF mistake. No <code>npm audit</code>/<code>pip-audit</code> because there are no installed app packages. OpenRouter monthly spend cap is set to <strong>$25</strong> (John, November 23).</li>
+  .env.example placeholder only: yes
+  .env tracked by git: no (gitignored)
+
+RESULT: PASS — no secret API keys on the live site or in tracked source.
+SECURITY.md: https://github.com/building-with-ai-f26/jf5547-flashread/blob/main/SECURITY.md
