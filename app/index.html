@@ -1693,7 +1693,9 @@
         summaryTokens = wordsFromText(result.data.summary);
         places.summary = 0;
         speedSummaryBtn.disabled = summaryTokens.length === 0;
-        if (result.data.truncated || packed.truncated) {
+        if (result.data.thin) {
+          summaryNote.textContent = "This upload is only a short fragment. The summary does not fill in missing facts.";
+        } else if (result.data.truncated || packed.truncated) {
           summaryNote.textContent = "This summary covers the beginning of the document. The rest was not sent.";
         }
         track("summary_generated", {
