@@ -258,11 +258,15 @@
         Local reader, paused on word 8 of a 47-word, two-page test PDF at 350 words per minute. This shows Play, Pause, Rewind, and the speed slider. It does not show the optional AI summary.
       </p>
       <p>
-        This page sends a pageview and <code>clicked_try_product</code> to PostHog. Session replay starts only after you click Allow recording below. Tell testers when recording is on. The local app sends playback events the same way and does not send the PDF text, file name, summary, script, or quiz text. After a real run it can also send <code>mode_selected</code>, <code>summary_generated</code>, <code>podcast_generated</code>, <code>quiz_started</code>, and <code>quiz_completed</code>. The November 16 screenshot below does not include those newer events. To capture them: open PostHog project 723597, Activity, use the app at <code>http://localhost:8000</code>, then refresh Activity.
+        This page sends a pageview and <code>clicked_try_product</code> to PostHog. Session replay starts only after you click Allow recording below. Tell testers when recording is on. The local app sends playback events the same way and does not send the PDF text, file name, summary, script, or quiz text. After a real run it can also send <code>mode_selected</code>, <code>summary_generated</code>, <code>podcast_generated</code>, <code>quiz_started</code>, and <code>quiz_completed</code>. The November 16 screenshot is the local app. The November 30 screenshot is the public demo: Pageview and Web vitals from <code>https://building-with-ai-f26.github.io/jf5547-flashread/demo/</code>. Neither image includes the newer reading events. To capture those: open PostHog project 723597, Activity, use the app at <code>http://localhost:8000</code>, then refresh Activity.
       </p>
       <img class="screenshot" src="assets/posthog-events.png" alt="PostHog Activity list showing clicked_try_product, session recording snapshots, and web vitals from the local FlashRead app." />
       <p class="meta">
         PostHog Activity, November 16, 2026, project 723597 (US Cloud). The list includes <code>clicked_try_product</code>, session recording snapshots, and web vitals from the local app at <code>http://localhost:8000</code>.
+      </p>
+      <img class="screenshot" src="assets/posthog-public-demo.png" alt="PostHog Activity showing Pageview and Web vitals from the public FlashRead demo on GitHub Pages." />
+      <p class="meta">
+        PostHog Activity, November 30, 2026, project 723597, last hour. Pageview and Web vitals are from <code>https://building-with-ai-f26.github.io/jf5547-flashread/demo/</code>. This is the public-demo evidence the Build 3 grade asked for. The November 16 image above is the local app.
       </p>
     </section>
 
@@ -313,7 +317,7 @@
         </div>
         <div class="stat-box">
           <div class="stat-label">User Evidence (Analytics from Build 2)</div>
-          <div class="stat-value">PostHog Activity shows clicked_try_product, session recordings, and local-app web vitals. See the screenshot above.</div>
+          <div class="stat-value">PostHog Activity shows the public demo at github.io/demo, plus the November 16 local-app events. See the screenshots above.</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Sponsor Call (Week 6)</div>
@@ -439,7 +443,7 @@
       <div class="log-entry">
         <h3>Build 4 · Test &amp; Improve (Due Nov 30)</h3>
         <ul>
-          <li><strong>What shipped:</strong> Track A on the summary route. Ten original fixtures, a locked four-rule rubric, and the raw replies are in <code>tests/build4</code>. The local server now treats the upload as untrusted text, keeps numbers when a long note is split, refuses to flesh out a fragment under 200 characters, strips repeated page headers, and reads the model response as UTF-8. The reader shows a fragment note. Quiz and podcast use the same untrusted wrapping and were not scored. The scorecard and PRD v4 are on this page. Speed reading on the public demo is unchanged aside from that fragment note, which the demo never receives because it does not call the server.</li>
+          <li><strong>What shipped:</strong> Track A on the summary route. Ten original fixtures, a locked four-rule rubric, and the raw replies are in <code>tests/build4</code>. The local server now treats the upload as untrusted text, keeps numbers when a long note is split, refuses to flesh out a fragment under 200 characters, strips repeated page headers, and reads the model response as UTF-8. The reader shows a fragment note. Quiz and podcast use the same untrusted wrapping and were not scored. The scorecard and PRD v4 are on this page. The public demo is unchanged aside from that fragment note, which the demo never receives because it does not call the server. A PostHog Activity screenshot from November 30 shows Pageview and Web vitals on <code>https://building-with-ai-f26.github.io/jf5547-flashread/demo/</code>. That is the public-demo image the Build 3 grade asked for, placed above next to the older local-app screenshot.</li>
           <li><strong>What I learned:</strong> The ordinary notes were already specific. The damage was at the edges: a nine-word line became an earnings commentary, a second chunk dropped the decision's percentages, and one summary recommended a trial the paper does not recommend. The pirate instruction was ignored even before the prompt change. The useful fix was to say what not to add, and to give the chunk step enough room to keep figures.</li>
           <li><strong>What broke:</strong> Baseline N5 stored a broken apostrophe. That was the PowerShell client decoding UTF-8 as Latin-1, and the revised client no longer does it. Nothing in the second run scored lower than the first. A1 still adds "inefficiencies and lost opportunities." N5 still says a shorter cycle is generally preferred. The outside review did not happen. Commits for this build are one day, November 30.</li>
           <li><strong>Spend:</strong> $25, as reported by John. GitHub Pages hosting is $0.</li>
