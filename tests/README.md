@@ -12,4 +12,6 @@ Define 3–4 rules for good output. Evaluate 10 cases: 5 normal, 3 messy, and 2 
 
 Watch 3–5 outside users try the product without coaching. Review PostHog replays, identify the top three friction points, and document fixes with before/after evidence. The app can still run locally.
 
-Both tracks update PRD v4 and the build log on `docs/index.html`. Follow [Icerynk Build 4](https://www.icerynk.com/c/fa26-tech-gb-2160-dm2-f2/content/build-4-test-py-tests-model-evals) for the rubric. You do not need to complete both tracks.
+Both tracks update PRD v4 and the build log on `docs/index.html`. Follow the course Build 4 page for the rubric. You do not need to complete both tracks.
+
+Track A for this repo is in `tests/build4/`. The scored action is `POST /api/summarize`. Fixtures, the locked rubric, baseline replies, and the replies after the prompt change are stored there. Re-running `run-eval.ps1` calls OpenRouter and spends a small amount. Do that only when a summary change needs a new before-and-after on the same ten files.

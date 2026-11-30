@@ -1,0 +1,15 @@
+﻿{
+    "id":  "M2",
+    "category":  "messy",
+    "title":  "Repeated headers, footers, and page numbers",
+    "characters_in":  523,
+    "http_status":  200,
+    "elapsed_ms":  3254,
+    "summary":  "Four stores implemented a new count for six weeks, resulting in a decrease in shrink from 2.8% of sales to 1.9% of sales. This indicates a positive impact on inventory control in these locations. However, labor hours increased by 6% during this period, suggesting that while shrink was reduced, the process required more workforce resources. \n\nDallas was noted as an exception, where shrink actually rose, which raises concerns about the efficacy of the new count in that location. As a result, the decision to implement the count chainwide should be postponed until the situation in Dallas is fully understood. The note does not provide a dollar figure for the savings achieved from the reduced shrink.",
+    "error":  null,
+    "model":  "openai/gpt-4o-mini",
+    "characters_sent":  322,
+    "truncated":  false,
+    "requests":  1,
+    "raw":  "{\"truncated\":false,\"model\":\"openai/gpt-4o-mini\",\"characters_sent\":322,\"summary\":\"Four stores implemented a new count for six weeks, resulting in a decrease in shrink from 2.8% of sales to 1.9% of sales. This indicates a positive impact on inventory control in these locations. However, labor hours increased by 6% during this period, suggesting that while shrink was reduced, the process required more workforce resources. \\n\\nDallas was noted as an exception, where shrink actually rose, which raises concerns about the efficacy of the new count in that location. As a result, the decision to implement the count chainwide should be postponed until the situation in Dallas is fully understood. The note does not provide a dollar figure for the savings achieved from the reduced shrink.\",\"requests\":1,\"thin\":false}"
+}

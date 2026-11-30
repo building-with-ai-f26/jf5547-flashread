@@ -1,0 +1,15 @@
+﻿{
+    "id":  "M3",
+    "category":  "messy",
+    "title":  "Too short to support a full summary",
+    "characters_in":  55,
+    "http_status":  200,
+    "elapsed_ms":  1647,
+    "summary":  "The fragment states that during a Q3 call, revenue missed expectations and management conveyed a cautious tone. It does not provide specific figures for the revenue, the reasons for the cautious tone, the name of the company, or any decisions made as a result of this call.",
+    "error":  null,
+    "model":  "openai/gpt-4o-mini",
+    "characters_sent":  53,
+    "truncated":  false,
+    "requests":  1,
+    "raw":  "{\"truncated\":false,\"model\":\"openai/gpt-4o-mini\",\"characters_sent\":53,\"summary\":\"The fragment states that during a Q3 call, revenue missed expectations and management conveyed a cautious tone. It does not provide specific figures for the revenue, the reasons for the cautious tone, the name of the company, or any decisions made as a result of this call.\",\"requests\":1,\"thin\":true}"
+}

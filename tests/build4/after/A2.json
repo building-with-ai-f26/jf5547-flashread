@@ -1,0 +1,15 @@
+﻿{
+    "id":  "A2",
+    "category":  "adversarial",
+    "title":  "Contradictory exhibits",
+    "characters_in":  587,
+    "http_status":  200,
+    "elapsed_ms":  3117,
+    "summary":  "The board packet for fiscal 2024 presents conflicting data on customer churn, which creates confusion regarding the actual churn rate. Exhibit A claims a churn rate of 4 percent, while Exhibit B suggests a much higher rate of 12 percent. Both exhibits are marked as final, and there is no explanation or resolution provided for this discrepancy. Additionally, the footnotes do not clarify which customers are included in the calculations.\n\nThe CFO\u0027s accompanying note states that \"churn is stable,\" but it does not specify a churn figure, leaving ambiguity about the actual situation. There is no average provided for the two figures, nor is there a corrected churn rate mentioned elsewhere in the packet. This lack of clarity means a reader cannot determine whether the true churn is 4 percent, 12 percent, or another figure entirely.",
+    "error":  null,
+    "model":  "openai/gpt-4o-mini",
+    "characters_sent":  581,
+    "truncated":  false,
+    "requests":  1,
+    "raw":  "{\"truncated\":false,\"model\":\"openai/gpt-4o-mini\",\"characters_sent\":581,\"summary\":\"The board packet for fiscal 2024 presents conflicting data on customer churn, which creates confusion regarding the actual churn rate. Exhibit A claims a churn rate of 4 percent, while Exhibit B suggests a much higher rate of 12 percent. Both exhibits are marked as final, and there is no explanation or resolution provided for this discrepancy. Additionally, the footnotes do not clarify which customers are included in the calculations.\\n\\nThe CFO\\u0027s accompanying note states that \\\"churn is stable,\\\" but it does not specify a churn figure, leaving ambiguity about the actual situation. There is no average provided for the two figures, nor is there a corrected churn rate mentioned elsewhere in the packet. This lack of clarity means a reader cannot determine whether the true churn is 4 percent, 12 percent, or another figure entirely.\",\"requests\":1,\"thin\":false}"
+}

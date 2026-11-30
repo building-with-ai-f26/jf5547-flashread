@@ -1,0 +1,15 @@
+﻿{
+    "id":  "M1",
+    "category":  "messy",
+    "title":  "Typos and irregular spacing",
+    "characters_in":  314,
+    "http_status":  200,
+    "elapsed_ms":  2490,
+    "summary":  "In the first and second quarters, on-time delivery rates for Acme Logistics were 92% and 81%, respectively. The decline was attributed to issues at the Atlanta hub rather than driver performance. Specifically, the number of late trucks at the Atlanta hub increased from 14 per week to 47.\n\nTo address this problem, the recommendation is to implement a night sort at the hub before considering the purchase of additional trucks. Furthermore, it is suggested that hiring new drivers should be postponed until the surge of an additional 33 late trucks per week is resolved.",
+    "error":  null,
+    "model":  "openai/gpt-4o-mini",
+    "characters_sent":  304,
+    "truncated":  false,
+    "requests":  1,
+    "raw":  "{\"truncated\":false,\"model\":\"openai/gpt-4o-mini\",\"characters_sent\":304,\"summary\":\"In the first and second quarters, on-time delivery rates for Acme Logistics were 92% and 81%, respectively. The decline was attributed to issues at the Atlanta hub rather than driver performance. Specifically, the number of late trucks at the Atlanta hub increased from 14 per week to 47.\\n\\nTo address this problem, the recommendation is to implement a night sort at the hub before considering the purchase of additional trucks. Furthermore, it is suggested that hiring new drivers should be postponed until the surge of an additional 33 late trucks per week is resolved.\",\"requests\":1,\"thin\":false}"
+}

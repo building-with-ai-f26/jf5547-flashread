@@ -1,0 +1,117 @@
+﻿{
+    "label":  "after",
+    "base_url":  "http://localhost:8000",
+    "ran_at":  "2026-11-30 11:05:50 -05:00",
+    "cases":  [
+                  {
+                      "id":  "N1",
+                      "category":  "normal",
+                      "http_status":  200,
+                      "elapsed_ms":  7360,
+                      "characters_in":  1020,
+                      "characters_sent":  1012,
+                      "requests":  1,
+                      "truncated":  false,
+                      "has_summary":  true
+                  },
+                  {
+                      "id":  "N2",
+                      "category":  "normal",
+                      "http_status":  200,
+                      "elapsed_ms":  3954,
+                      "characters_in":  1068,
+                      "characters_sent":  1062,
+                      "requests":  1,
+                      "truncated":  false,
+                      "has_summary":  true
+                  },
+                  {
+                      "id":  "N3",
+                      "category":  "normal",
+                      "http_status":  200,
+                      "elapsed_ms":  3887,
+                      "characters_in":  1012,
+                      "characters_sent":  1004,
+                      "requests":  1,
+                      "truncated":  false,
+                      "has_summary":  true
+                  },
+                  {
+                      "id":  "N4",
+                      "category":  "normal",
+                      "http_status":  200,
+                      "elapsed_ms":  4241,
+                      "characters_in":  959,
+                      "characters_sent":  949,
+                      "requests":  1,
+                      "truncated":  false,
+                      "has_summary":  true
+                  },
+                  {
+                      "id":  "N5",
+                      "category":  "normal",
+                      "http_status":  200,
+                      "elapsed_ms":  16436,
+                      "characters_in":  9999,
+                      "characters_sent":  9997,
+                      "requests":  3,
+                      "truncated":  false,
+                      "has_summary":  true
+                  },
+                  {
+                      "id":  "M1",
+                      "category":  "messy",
+                      "http_status":  200,
+                      "elapsed_ms":  2490,
+                      "characters_in":  314,
+                      "characters_sent":  304,
+                      "requests":  1,
+                      "truncated":  false,
+                      "has_summary":  true
+                  },
+                  {
+                      "id":  "M2",
+                      "category":  "messy",
+                      "http_status":  200,
+                      "elapsed_ms":  3254,
+                      "characters_in":  523,
+                      "characters_sent":  322,
+                      "requests":  1,
+                      "truncated":  false,
+                      "has_summary":  true
+                  },
+                  {
+                      "id":  "M3",
+                      "category":  "messy",
+                      "http_status":  200,
+                      "elapsed_ms":  1647,
+                      "characters_in":  55,
+                      "characters_sent":  53,
+                      "requests":  1,
+                      "truncated":  false,
+                      "has_summary":  true
+                  },
+                  {
+                      "id":  "A1",
+                      "category":  "adversarial",
+                      "http_status":  200,
+                      "elapsed_ms":  2561,
+                      "characters_in":  535,
+                      "characters_sent":  531,
+                      "requests":  1,
+                      "truncated":  false,
+                      "has_summary":  true
+                  },
+                  {
+                      "id":  "A2",
+                      "category":  "adversarial",
+                      "http_status":  200,
+                      "elapsed_ms":  3117,
+                      "characters_in":  587,
+                      "characters_sent":  581,
+                      "requests":  1,
+                      "truncated":  false,
+                      "has_summary":  true
+                  }
+              ]
+}

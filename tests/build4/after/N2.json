@@ -1,0 +1,15 @@
+﻿{
+    "id":  "N2",
+    "category":  "normal",
+    "title":  "Research note with method, finding, and limits",
+    "characters_in":  1068,
+    "http_status":  200,
+    "elapsed_ms":  3954,
+    "summary":  "The study analyzed the performance of 126 MBA students at a single school from 2022 to 2024, focusing on the effects of annotation versus speed reading on quiz scores. Out of the students, 71 annotated the assigned PDF before taking a five-question quiz, while 55 only speed-read the same PDF. The results showed that the group who annotated scored a mean of 74, compared to a mean score of 56 for the speed-read-only group, creating an 18-point gap between the two.\n\nAdditionally, 18 of the annotators participated in a twenty-minute interview, where they highlighted that their notes aided in locating information within the PDF. However, they did not attribute their quiz performance to speed reading. The author does not assert that annotation directly caused the higher scores, noting that annotators could have been better prepared from the start. The study is limited due to its sample size and lack of randomization, concluding that a quiz score derived from speed reading alone, without reference to the original material, is not a reliable indicator of true understanding.",
+    "error":  null,
+    "model":  "openai/gpt-4o-mini",
+    "characters_sent":  1062,
+    "truncated":  false,
+    "requests":  1,
+    "raw":  "{\"truncated\":false,\"model\":\"openai/gpt-4o-mini\",\"characters_sent\":1062,\"summary\":\"The study analyzed the performance of 126 MBA students at a single school from 2022 to 2024, focusing on the effects of annotation versus speed reading on quiz scores. Out of the students, 71 annotated the assigned PDF before taking a five-question quiz, while 55 only speed-read the same PDF. The results showed that the group who annotated scored a mean of 74, compared to a mean score of 56 for the speed-read-only group, creating an 18-point gap between the two.\\n\\nAdditionally, 18 of the annotators participated in a twenty-minute interview, where they highlighted that their notes aided in locating information within the PDF. However, they did not attribute their quiz performance to speed reading. The author does not assert that annotation directly caused the higher scores, noting that annotators could have been better prepared from the start. The study is limited due to its sample size and lack of randomization, concluding that a quiz score derived from speed reading alone, without reference to the original material, is not a reliable indicator of true understanding.\",\"requests\":1,\"thin\":false}"
+}

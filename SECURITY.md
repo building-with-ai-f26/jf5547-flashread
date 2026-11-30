@@ -74,3 +74,9 @@
 - [x] OpenRouter monthly spending cap set to $25.
 - [ ] Do not commit `.env`.
 - [ ] After pushing, open the live Product Page and demo on a phone and walk through Speed Read once.
+
+---
+
+## Build 4 addition (November 30, 2026)
+
+Uploaded text is now wrapped as untrusted source data on the summary, quiz, and podcast routes, and the model is told not to follow instructions inside it. A nine-word fixture that previously became an invented earnings note now stays a fragment. This does not change the public site: GitHub Pages still has no AI route and no key. The OpenRouter response is decoded as UTF-8 so punctuation is not corrupted in transit. No new secret was added. The November 30 eval estimate is under $0.05 and was not checked against the provider invoice. The $25 monthly cap reported on November 23 was not re-opened.
