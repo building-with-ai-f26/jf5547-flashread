@@ -305,7 +305,7 @@
       <div class="grid-2">
         <div class="stat-box">
           <div class="stat-label">Cumulative Build Spend</div>
-          <div class="stat-value">John reported $28 total spend through Build 3 (tooling/credits). The November 30 summary eval is estimated under $0.05 at the listed gpt-4o-mini rates. That estimate is not an invoice.</div>
+          <div class="stat-value">Build 4: John reports $25 and 3 hours. Through Build 3 he reported $28 in tooling and credits.</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Est. Cost Per User Run</div>
@@ -320,7 +320,7 @@
           <div class="stat-value">TBD</div>
         </div>
       </div>
-      <p class="meta">Reading, GitHub Pages, and the Windows WAV have no metered charge. No PostHog invoice was recorded in this repository. OpenRouter's listed price for <code>openai/gpt-4o-mini</code>, recorded here on November 16, 2026, is $0.15 per 1M input tokens and $0.60 per 1M output tokens. A summary considers at most about 24,000 characters, in up to three chunks plus one combine, and asks for at most 500 tokens on the final pass. A quiz or podcast script sends at most 12,000 characters. At those caps and rates, each action is under two cents even if every four characters were a token. The November 30 eval made 24 summary calls (12 before the prompt change and 12 after) and sent about 32,000 characters of fixture text. Intermediate chunk notes are not in that character count. Treating four characters as a token, the listed rates put the batch under $0.05. The OpenRouter invoice was not opened, so this is an estimate.</p>
+      <p class="meta">Reading, GitHub Pages, and the Windows WAV have no metered charge. No PostHog invoice was recorded in this repository. OpenRouter's listed price for <code>openai/gpt-4o-mini</code>, recorded here on November 16, 2026, is $0.15 per 1M input tokens and $0.60 per 1M output tokens. A summary considers at most about 24,000 characters, in up to three chunks plus one combine, and asks for at most 500 tokens on the final pass. A quiz or podcast script sends at most 12,000 characters. At those caps and rates, each action is under two cents even if every four characters were a token. The November 30 eval made 24 summary calls (12 before the prompt change and 12 after) and sent about 32,000 characters of fixture text. Intermediate chunk notes are not in that character count. Treating four characters as a token, the listed rates put the batch under $0.05. John reports $25 and 3 hours for Build 4.</p>
     </section>
 
     <section id="build-4">
@@ -442,8 +442,8 @@
           <li><strong>What shipped:</strong> Track A on the summary route. Ten original fixtures, a locked four-rule rubric, and the raw replies are in <code>tests/build4</code>. The local server now treats the upload as untrusted text, keeps numbers when a long note is split, refuses to flesh out a fragment under 200 characters, strips repeated page headers, and reads the model response as UTF-8. The reader shows a fragment note. Quiz and podcast use the same untrusted wrapping and were not scored. The scorecard and PRD v4 are on this page. Speed reading on the public demo is unchanged aside from that fragment note, which the demo never receives because it does not call the server.</li>
           <li><strong>What I learned:</strong> The ordinary notes were already specific. The damage was at the edges: a nine-word line became an earnings commentary, a second chunk dropped the decision's percentages, and one summary recommended a trial the paper does not recommend. The pirate instruction was ignored even before the prompt change. The useful fix was to say what not to add, and to give the chunk step enough room to keep figures.</li>
           <li><strong>What broke:</strong> Baseline N5 stored a broken apostrophe. That was the PowerShell client decoding UTF-8 as Latin-1, and the revised client no longer does it. Nothing in the second run scored lower than the first. A1 still adds "inefficiencies and lost opportunities." N5 still says a shorter cycle is generally preferred. The outside review did not happen. Commits for this build are one day, November 30.</li>
-          <li><strong>Spend:</strong> Hosting $0. Agent spend for this session was not metered here. OpenRouter: 24 summary calls, about 32,000 characters of fixture text, estimated under $0.05 at the November 16 gpt-4o-mini rates. The invoice was not opened, so the dollar figure is unverified. John reported $28 of tooling and credits through Build 3. Add this estimate only after checking the dashboard.</li>
-          <li><strong>Hours:</strong> Not recorded. John needs to fill this in. This log will not guess.</li>
+          <li><strong>Spend:</strong> $25, as reported by John. GitHub Pages hosting is $0.</li>
+          <li><strong>Hours:</strong> 3 hours, as reported by John.</li>
           <li><strong>Next:</strong> One person outside class reads the three summaries and answers the five questions in <code>tests/build4/outside-review.md</code>. Then decide whether the leftover soft claims in N5 and A1 are worth another prompt pass. A second commit day this week is still open if the course is counting Build 4 days only.</li>
         </ul>
       </div>
