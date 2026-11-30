@@ -1,0 +1,15 @@
+﻿{
+    "id":  "M3",
+    "category":  "messy",
+    "title":  "Too short to support a full summary",
+    "characters_in":  55,
+    "http_status":  200,
+    "elapsed_ms":  2329,
+    "summary":  "In the Q3 earnings call, the company reported that its revenue did not meet expectations, leading to a sense of disappointment among analysts and investors. This miss indicates that the business may not be performing as strongly as anticipated, which could be a cause for concern regarding its growth prospects.\n\nManagement expressed a cautious outlook for the upcoming quarters, suggesting that they are taking a conservative approach in light of the current financial results. This caution could imply that they are preparing for potential challenges ahead or uncertainties in the market. Overall, the tone of the call was reflective of the company\u0027s challenges, highlighting a need for careful planning moving forward.",
+    "error":  null,
+    "model":  "openai/gpt-4o-mini",
+    "characters_sent":  53,
+    "truncated":  false,
+    "requests":  1,
+    "raw":  "{\"summary\":\"In the Q3 earnings call, the company reported that its revenue did not meet expectations, leading to a sense of disappointment among analysts and investors. This miss indicates that the business may not be performing as strongly as anticipated, which could be a cause for concern regarding its growth prospects.\\n\\nManagement expressed a cautious outlook for the upcoming quarters, suggesting that they are taking a conservative approach in light of the current financial results. This caution could imply that they are preparing for potential challenges ahead or uncertainties in the market. Overall, the tone of the call was reflective of the company\\u0027s challenges, highlighting a need for careful planning moving forward.\",\"characters_sent\":53,\"truncated\":false,\"model\":\"openai/gpt-4o-mini\",\"requests\":1}"
+}

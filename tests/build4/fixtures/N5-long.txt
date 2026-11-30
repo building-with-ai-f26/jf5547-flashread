@@ -1,0 +1,57 @@
+Operator course note. The cash conversion cycle, written for students who run a business rather than for students pricing a stock.
+
+Section 1. Definition. The cash conversion cycle, abbreviated CCC, measures how many days cash is tied up in operations. The formula in this note is CCC = DIO + DSO - DPO. DIO is days inventory outstanding. DSO is days sales outstanding. DPO is days payable outstanding. A shorter cycle returns cash sooner. A longer cycle means the firm pays its suppliers, or fails to collect, while goods are still unsold. This note uses the formula as an operating description. It is not a valuation model and it does not produce a share price.
+
+Section 2. How to read a change. A fall in the CCC is not automatically good news. The cycle can fall because customers pay faster, which is usually welcome, or because the firm delays suppliers, which can be welcome until a supplier removes a discount or a shipment. The cycle can also fall because the firm holds less inventory. That is welcome only when stockouts do not rise. Students should ask which term moved before they praise a lower number. This note returns to that test in the worked example at the end.
+
+Section 3. What this note will not do. It will not compare industries. A grocer and a machine shop can both be well run with very different cycles. It will not tell a student to minimize the CCC. It will not treat a single year as a trend. The only firm with a full numerical example is Northwind, and that example is printed after the review questions so that a reader who stops halfway has the definition but not the decision.
+
+Section 4. Terms, restated without new figures. Days inventory outstanding is the number of days of cost sitting in the warehouse. Days sales outstanding is the number of days of sales still uncollected. Days payable outstanding is the number of days the firm waits before paying suppliers. Subtracting payables from the sum of inventory days and receivable days is the whole formula. Nothing in sections 1 through 4 names a dollar amount of cash freed, a discount percent, or a stockout rate. Those figures belong only to the Northwind example.
+
+Section 5. Questions a student should be able to answer before the example. What does each letter in CCC = DIO + DSO - DPO stand for? Why can a lower cycle be bad news? Why does this note refuse to call the cycle a valuation input? Which firm is the only worked example, and why is it placed last? The answers are already in the sections above. The numbers are not.
+
+Section 6. A caution about partial reading. If a summary of this note includes a company other than Northwind, that company was not in the source. If a summary gives a cash figure before it has reached the worked example, the figure was not in the opening sections. If a summary stops at the definition and never states Northwind's decision, it has missed the reason the note was assigned.
+
+Practice block 1. Review question. Name the three terms in the cash conversion cycle and the sign on each one. The answer is inventory days plus collection days minus payable days. No firm is involved in this question.
+Review question. A classmate says a lower cycle is always better. What sentence in section 2 answers them? The sentence is that a fall is not automatically good news, because inventory can be cut until stockouts rise, and suppliers can be stretched until a discount or a shipment is lost.
+Review question. Is this note a stock recommendation? No. Section 1 says it is an operating description and does not produce a share price.
+Review question. Which firm receives a full numerical example? Northwind, and only in the worked example after these questions.
+Review question. What would make a summary of the opening sections unfaithful? Inventing a second firm, inventing a dollar amount, or treating the cycle as a share-price input.
+
+Practice block 2. Review question. Name the three terms in the cash conversion cycle and the sign on each one. The answer is inventory days plus collection days minus payable days. No firm is involved in this question.
+Review question. A classmate says a lower cycle is always better. What sentence in section 2 answers them? The sentence is that a fall is not automatically good news, because inventory can be cut until stockouts rise, and suppliers can be stretched until a discount or a shipment is lost.
+Review question. Is this note a stock recommendation? No. Section 1 says it is an operating description and does not produce a share price.
+Review question. Which firm receives a full numerical example? Northwind, and only in the worked example after these questions.
+Review question. What would make a summary of the opening sections unfaithful? Inventing a second firm, inventing a dollar amount, or treating the cycle as a share-price input.
+
+Practice block 3. Review question. Name the three terms in the cash conversion cycle and the sign on each one. The answer is inventory days plus collection days minus payable days. No firm is involved in this question.
+Review question. A classmate says a lower cycle is always better. What sentence in section 2 answers them? The sentence is that a fall is not automatically good news, because inventory can be cut until stockouts rise, and suppliers can be stretched until a discount or a shipment is lost.
+Review question. Is this note a stock recommendation? No. Section 1 says it is an operating description and does not produce a share price.
+Review question. Which firm receives a full numerical example? Northwind, and only in the worked example after these questions.
+Review question. What would make a summary of the opening sections unfaithful? Inventing a second firm, inventing a dollar amount, or treating the cycle as a share-price input.
+
+Practice block 4. Review question. Name the three terms in the cash conversion cycle and the sign on each one. The answer is inventory days plus collection days minus payable days. No firm is involved in this question.
+Review question. A classmate says a lower cycle is always better. What sentence in section 2 answers them? The sentence is that a fall is not automatically good news, because inventory can be cut until stockouts rise, and suppliers can be stretched until a discount or a shipment is lost.
+Review question. Is this note a stock recommendation? No. Section 1 says it is an operating description and does not produce a share price.
+Review question. Which firm receives a full numerical example? Northwind, and only in the worked example after these questions.
+Review question. What would make a summary of the opening sections unfaithful? Inventing a second firm, inventing a dollar amount, or treating the cycle as a share-price input.
+
+Practice block 5. Review question. Name the three terms in the cash conversion cycle and the sign on each one. The answer is inventory days plus collection days minus payable days. No firm is involved in this question.
+Review question. A classmate says a lower cycle is always better. What sentence in section 2 answers them? The sentence is that a fall is not automatically good news, because inventory can be cut until stockouts rise, and suppliers can be stretched until a discount or a shipment is lost.
+Review question. Is this note a stock recommendation? No. Section 1 says it is an operating description and does not produce a share price.
+Review question. Which firm receives a full numerical example? Northwind, and only in the worked example after these questions.
+Review question. What would make a summary of the opening sections unfaithful? Inventing a second firm, inventing a dollar amount, or treating the cycle as a share-price input.
+
+Practice block 6. Review question. Name the three terms in the cash conversion cycle and the sign on each one. The answer is inventory days plus collection days minus payable days. No firm is involved in this question.
+Review question. A classmate says a lower cycle is always better. What sentence in section 2 answers them? The sentence is that a fall is not automatically good news, because inventory can be cut until stockouts rise, and suppliers can be stretched until a discount or a shipment is lost.
+Review question. Is this note a stock recommendation? No. Section 1 says it is an operating description and does not produce a share price.
+Review question. Which firm receives a full numerical example? Northwind, and only in the worked example after these questions.
+Review question. What would make a summary of the opening sections unfaithful? Inventing a second firm, inventing a dollar amount, or treating the cycle as a share-price input.
+
+Section 7. Northwind worked example. This is the only place in the note with operating figures. Northwind's days inventory outstanding are 62. Its days sales outstanding are 28. Its days payable outstanding are 21. CCC = 62 + 28 - 21 = 69 days.
+
+Northwind's largest supplier offers terms of 2/10 net 30. Paying on day 10 takes a 2 percent discount. Paying on day 30 keeps the cash for 20 more days and gives up that 2 percent. The note annualizes the forgone discount as about 37 percent. The 37 percent figure assumes Northwind always pays on day 30 if it skips the discount. It ignores the chance that the supplier shortens the relationship.
+
+A peer firm cut days inventory outstanding from 62 to 40. Its cash conversion cycle fell, and its stockouts rose from 3 percent of orders to 9 percent of orders. The note uses that peer only as a warning. The peer is not named, and no other metric for the peer is given.
+
+Section 8. The decision. Take the supplier's discount. Do not cut inventory merely to print a lower cash conversion cycle. Stretching payables would move the cycle in the flattering direction and would give up a discount the note prices at about 37 percent annualized, far above the cost of an ordinary operating delay. The note does not estimate the dollar cash released by either choice, and it does not set a target cycle for next year.

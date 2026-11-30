@@ -1,0 +1,3 @@
+ops flash  --   acme logistics
+
+on time delivry was 92% in q1 and 81% in q2.   the cause was the atlanta hub, not the drivers. late trucks at atlanta rose from 14 a week to 47.  recomendation: add a night sort before buying more trucks. do not hire drivers until the hub clears the extra 33 late trucks a week.

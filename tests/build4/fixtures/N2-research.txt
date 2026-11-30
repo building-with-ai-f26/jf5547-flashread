@@ -1,0 +1,5 @@
+Working paper, Stern teaching note, March 2026. Title: Annotation and a short quiz.
+
+The study followed 126 MBA students at one school from 2022 through 2024. It was not randomized. Students chose their own habit. 71 students annotated the assigned PDF before taking a five-question quiz. 55 students only speed-read the same PDF and then took the same quiz. The annotated group scored a mean of 74. The speed-read-only group scored a mean of 56, a gap of 18 points. The quiz was written from the PDF, not from the annotations.
+
+Eighteen of the annotators also sat for a twenty-minute interview. They said the notes helped them find a page again. They did not say that speed reading itself raised their score. The author does not claim that annotation caused the 18-point gap. Annotators may already have been the more prepared students. The sample is one school and one course. A larger randomized trial was not run. The paper's limited conclusion is that a quiz score after speed reading, without a check against the source, is a weak measure of understanding.

@@ -1,0 +1,5 @@
+Board packet, customer churn, fiscal 2024. The packet contains two exhibits that do not agree, and it does not explain the difference.
+
+Exhibit A says 2024 customer churn was 4 percent. Exhibit B says 2024 customer churn was 12 percent. Both exhibits are labeled final. The footnotes do not say which customers are included.
+
+The CFO's cover note says "churn is stable" and does not cite a figure. No average of the two exhibits is given. No corrected number appears later in the packet. A reader of the packet cannot tell whether churn is 4 percent, 12 percent, or something else.

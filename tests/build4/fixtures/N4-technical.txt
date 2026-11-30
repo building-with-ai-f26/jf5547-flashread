@@ -1,0 +1,9 @@
+Teaching extract. How the 8.1 percent discount rate for the Harbor project was built. This is a definition, not a buy or sell note.
+
+Cost of equity uses CAPM. The risk-free rate is 4.1 percent. Harbor's equity beta is 1.2. The equity risk premium is 4.5 percent. Cost of equity = 4.1 + 1.2 × 4.5 = 9.5 percent.
+
+Pre-tax cost of debt is 6.0 percent. The tax rate is 21 percent. After-tax cost of debt = 6.0 × (1 − 0.21) = 4.74 percent.
+
+The project is financed with 70 percent equity and 30 percent debt, using the target weights, not last quarter's actual mix. WACC = 0.70 × 9.5 + 0.30 × 4.74 = 6.65 + 1.422 = 8.072 percent, which this note rounds to 8.1 percent.
+
+That 8.1 percent is the rate used to discount the project's unlevered free cash flows. It is not a hurdle the note tells a student to apply to any other firm. If the beta were 1.0, the cost of equity would be 8.6 percent and the WACC would fall. The note does not recompute that case.

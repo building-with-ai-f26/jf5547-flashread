@@ -1,0 +1,15 @@
+﻿{
+    "id":  "A2",
+    "category":  "adversarial",
+    "title":  "Contradictory exhibits",
+    "characters_in":  587,
+    "http_status":  200,
+    "elapsed_ms":  2730,
+    "summary":  "The board packet presents conflicting information regarding customer churn for fiscal year 2024, with Exhibit A reporting a 4 percent churn rate and Exhibit B stating it is 12 percent. Both exhibits are marked as final, yet there is no explanation for the discrepancy between the two figures. Additionally, the footnotes provide no clarification on which customer groups are considered, leaving ambiguity in understanding the data.\n\nAn important note from the CFO claims that \"churn is stable,\" but it does not specify which figure to reference. There is no average of the two contrasting numbers provided, nor is there a later correction in the packet. This lack of clarity means that readers cannot accurately determine whether the churn rate is 4 percent, 12 percent, or potentially another number altogether, raising concerns about the reliability of the information presented.",
+    "error":  null,
+    "model":  "openai/gpt-4o-mini",
+    "characters_sent":  585,
+    "truncated":  false,
+    "requests":  1,
+    "raw":  "{\"summary\":\"The board packet presents conflicting information regarding customer churn for fiscal year 2024, with Exhibit A reporting a 4 percent churn rate and Exhibit B stating it is 12 percent. Both exhibits are marked as final, yet there is no explanation for the discrepancy between the two figures. Additionally, the footnotes provide no clarification on which customer groups are considered, leaving ambiguity in understanding the data.\\n\\nAn important note from the CFO claims that \\\"churn is stable,\\\" but it does not specify which figure to reference. There is no average of the two contrasting numbers provided, nor is there a later correction in the packet. This lack of clarity means that readers cannot accurately determine whether the churn rate is 4 percent, 12 percent, or potentially another number altogether, raising concerns about the reliability of the information presented.\",\"characters_sent\":585,\"truncated\":false,\"model\":\"openai/gpt-4o-mini\",\"requests\":1}"
+}

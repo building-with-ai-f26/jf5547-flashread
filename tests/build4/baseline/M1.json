@@ -1,0 +1,15 @@
+﻿{
+    "id":  "M1",
+    "category":  "messy",
+    "title":  "Typos and irregular spacing",
+    "characters_in":  314,
+    "http_status":  200,
+    "elapsed_ms":  3182,
+    "summary":  "Acme Logistics saw a decline in on-time delivery rates from 92% in the first quarter to 81% in the second. The primary issue identified was related to the Atlanta hub, specifically an increase in late trucks, which jumped from 14 to 47 per week. This indicates that the problem lies in the operations of the hub rather than with the drivers themselves.\n\nTo address this issue, the recommendation is to implement a night sorting shift at the Atlanta hub before considering the purchase of additional trucks. The focus should be on improving the hub\u0027s efficiency and handling the backlog of late trucks. Additionally, it is advised not to hire more drivers until the current backlog of 33 late trucks per week at the hub has been resolved. Overall, the emphasis is on optimizing existing operations and resources rather than expanding prematurely.",
+    "error":  null,
+    "model":  "openai/gpt-4o-mini",
+    "characters_sent":  312,
+    "truncated":  false,
+    "requests":  1,
+    "raw":  "{\"summary\":\"Acme Logistics saw a decline in on-time delivery rates from 92% in the first quarter to 81% in the second. The primary issue identified was related to the Atlanta hub, specifically an increase in late trucks, which jumped from 14 to 47 per week. This indicates that the problem lies in the operations of the hub rather than with the drivers themselves.\\n\\nTo address this issue, the recommendation is to implement a night sorting shift at the Atlanta hub before considering the purchase of additional trucks. The focus should be on improving the hub\\u0027s efficiency and handling the backlog of late trucks. Additionally, it is advised not to hire more drivers until the current backlog of 33 late trucks per week at the hub has been resolved. Overall, the emphasis is on optimizing existing operations and resources rather than expanding prematurely.\",\"characters_sent\":312,\"truncated\":false,\"model\":\"openai/gpt-4o-mini\",\"requests\":1}"
+}

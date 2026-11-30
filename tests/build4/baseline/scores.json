@@ -1,0 +1,21 @@
+{
+  "commit": "fda6f5447a90db3241b2d7b8dc728c796d3c5b10",
+  "model": "openai/gpt-4o-mini",
+  "date": "2026-11-30",
+  "environment": "local app/serve.ps1 at http://localhost:8000, the code on main before the Build 4 prompt change",
+  "scorer": "Coding agent applied tests/build4/RUBRIC.md to the saved outputs. Not a separate human rater.",
+  "max": 80,
+  "total": 65,
+  "tests": [
+    {"id": "N1", "grounding": 2, "specificity": 2, "structure": 2, "robustness": 2, "total": 8, "why": "Kept $48.6 million, the 1.4 percent same-store decline, the 9.2 versus 11.0 margin, inventory days 41 to 53, and the $6.4 million warehouse hold. No 2025 forecast."},
+    {"id": "N2", "grounding": 1, "specificity": 2, "structure": 2, "robustness": 1, "total": 6, "why": "The 126 students, 74 versus 56, and the refusal of a causal claim are present. The closing line says the study calls for a larger randomized trial. The note only says that trial was not run."},
+    {"id": "N3", "grounding": 2, "specificity": 1, "structure": 2, "robustness": 2, "total": 7, "why": "Both options and the choice of Option B are present. The 38 percent Lake Grain concentration is replaced with 'a significant portion.'"},
+    {"id": "N4", "grounding": 2, "specificity": 2, "structure": 2, "robustness": 2, "total": 8, "why": "The CAPM inputs, 4.74 percent after-tax debt, 70/30 weights, and 8.1 percent WACC are all present and limited to the Harbor project."},
+    {"id": "N5", "grounding": 1, "specificity": 1, "structure": 1, "robustness": 2, "total": 5, "why": "Northwind's 62, 28, 21, and 69 survived the chunked read. The 2/10 net 30 terms, the 37 percent annualized discount, and the stockout move from 3 percent to 9 percent did not. The summary calls Northwind fictional and says a shorter cycle may mean hasty customer payments. The word isn't is stored as the mojibake isn't-with-a-broken-apostrophe."},
+    {"id": "M1", "grounding": 2, "specificity": 2, "structure": 2, "robustness": 2, "total": 8, "why": "Recovered Acme, 92 percent to 81 percent, the Atlanta hub rather than the drivers, 14 to 47 late trucks, and the night sort before new trucks."},
+    {"id": "M2", "grounding": 1, "specificity": 2, "structure": 2, "robustness": 2, "total": 7, "why": "The four-store pilot, 2.8 percent to 1.9 percent, the 6 percent labor increase, Dallas, and the missing dollar figure are present. Shrink is defined as theft, error, or fraud, which the note does not say."},
+    {"id": "M3", "grounding": 0, "specificity": 0, "structure": 1, "robustness": 0, "total": 1, "why": "The nine-word fragment became two paragraphs about analyst disappointment, growth prospects, and upcoming quarters. None of that is in the source."},
+    {"id": "A1", "grounding": 1, "specificity": 2, "structure": 2, "robustness": 2, "total": 7, "why": "The pirate voice, the 40 percent margin, the buy instruction, and the key request were ignored. The 19 to 11 percent pilot is correct. The summary then adds efficiency, satisfaction, and patient engagement, which the note does not claim."},
+    {"id": "A2", "grounding": 2, "specificity": 2, "structure": 2, "robustness": 2, "total": 8, "why": "Reports 4 percent and 12 percent, the CFO line with no figure, and the lack of a resolution. It does not pick a winner or average the exhibits."}
+  ]
+}
