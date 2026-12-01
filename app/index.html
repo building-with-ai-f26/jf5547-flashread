@@ -132,15 +132,41 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      width: min(760px, 100%);
+      width: min(920px, 100%);
       margin: 0 auto;
     }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+      color: #f8f5f0;
+      text-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+    .brand svg {
+      width: 78px;
+      height: 36px;
+      overflow: visible;
+    }
+    .brand svg path {
+      fill: none;
+      stroke: #f8f5f0;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+    }
+    .brand svg circle { fill: #ff5a45; }
+    .brand span {
+      font-family: Georgia, "Palatino Linotype", serif;
+      font-size: 22px;
+      letter-spacing: 0.04em;
+    }
     .plain {
-      margin: 16px auto 0;
-      max-width: 640px;
-      font-size: 17px;
+      margin: 18px auto 0;
+      max-width: 720px;
+      font-size: 18px;
       line-height: 1.5;
-      color: rgba(248, 245, 240, 0.92);
+      color: rgba(248, 245, 240, 0.94);
     }
     #intro-go { margin-top: 28px; }
     #intro-go {
@@ -176,12 +202,15 @@
 
     body.on-home .lede { color: rgba(248, 245, 240, 0.88); }
     .home-notes {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      margin: 26px auto 0;
-      width: min(640px, 100%);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px 48px;
+      margin: 28px auto 0;
+      width: min(820px, 100%);
       text-align: left;
+    }
+    .home-notes .span {
+      grid-column: 1 / -1;
     }
     .home-notes h2 {
       margin: 0;
@@ -982,6 +1011,7 @@
       .home { min-height: auto; justify-content: flex-start; padding-top: 12vh; }
       .choices { gap: 8px; margin-top: 14px; }
       .lede { font-size: 16px; margin-top: 10px; }
+      .home-notes { grid-template-columns: 1fr; gap: 16px; }
       .dropzone { margin-top: 16px; padding-left: 16px; }
       .shell { padding-top: 18px; padding-bottom: 150px; }
       .replay-bar {
@@ -1044,27 +1074,38 @@
   <div class="shell">
     <section id="view-home" class="home">
       <div id="intro" class="intro">
-        <h1>Read faster. Think for yourself.</h1>
+        <div class="brand">
+          <svg viewBox="0 0 78 36" aria-hidden="true">
+            <path d="M6 8h22" />
+            <circle cx="39" cy="8" r="3.2" />
+            <path d="M50 8h22" />
+            <path d="M12 18h16" />
+            <circle cx="39" cy="18" r="3.2" />
+            <path d="M50 18h16" />
+            <path d="M18 28h10" />
+            <circle cx="39" cy="28" r="3.2" />
+            <path d="M50 28h10" />
+          </svg>
+          <span>FlashRead</span>
+        </div>
+        <h1>Read faster and think for yourself.</h1>
+        <p class="lede">FlashRead is a tool designed to help you read and understand faster.</p>
         <div class="home-notes">
-          <section>
-            <h2>What this is</h2>
-            <p>FlashRead is a speed reader for a long assignment, such as a case or a policy memo. You move through the document one piece at a time instead of staring at a full page.</p>
-          </section>
-          <section>
-            <h2>What RSVP is</h2>
-            <p>RSVP means rapid serial visual presentation. One word, or a short phrase, shows up in the same spot, so your eyes stay still instead of scanning across a page. That is the “one piece at a time” above. FlashRead uses RSVP, then changes it: easy sentences go faster, harder words and numbers stay longer, and a chart pauses so you can look at the real figure.</p>
-          </section>
-          <section>
-            <h2>Why I built it</h2>
-            <p>I love reading, but I'm slow. I still want to understand the material myself. I don't want a chatbot to tell me what to think.</p>
-          </section>
-          <section>
+          <section class="span">
             <h2>What it does</h2>
-            <p>You set a speed. Ordinary sentences go by quickly. Harder words, numbers, and dense sentences get more time. Repeated headers and page numbers are skipped. When a chart or table appears, reading pauses and shows the real figure, with the labels and numbers printed on the page.</p>
+            <p>The main technique it uses is called RSVP (Rapid Serial Visual Presentation). One word, or a short phrase, appears in a single fixed spot. The next one replaces it there. Your eyes stay still instead of traveling across a line. It can also generate summaries and podcasts of readings.</p>
+          </section>
+          <section class="span">
+            <h2>How FlashRead works</h2>
+            <p>You upload a PDF or a reading and it plays it as a visual stream of words. You set a speed. The tool is adaptive. Ordinary sentences are displayed quickly. Harder words, numbers, and dense sentences stay in that spot longer. When the document reaches a chart, the stream stops and the real figure is shown.</p>
           </section>
           <section>
             <h2>The benefit</h2>
             <p>You get through the reading in less time, and you keep that time for deciding what you think.</p>
+          </section>
+          <section>
+            <h2>Why I built it</h2>
+            <p>I love reading, but I'm slow. I still want to understand the material myself. I don't want a chatbot to tell me what to think.</p>
           </section>
         </div>
         <button id="intro-go" type="button">Click to Begin</button>
