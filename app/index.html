@@ -128,7 +128,21 @@
     }
 
     #home-main { width: 100%; }
-    .intro { display: flex; justify-content: center; }
+    #intro.intro {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: min(760px, 100%);
+      margin: 0 auto;
+    }
+    .plain {
+      margin: 16px auto 0;
+      max-width: 640px;
+      font-size: 17px;
+      line-height: 1.5;
+      color: rgba(248, 245, 240, 0.92);
+    }
+    #intro-go { margin-top: 28px; }
     #intro-go {
       border: 1px solid rgba(255, 255, 255, 0.42);
       border-radius: 999px;
@@ -319,15 +333,85 @@
     .choice strong { font-size: 15px; font-weight: 600; }
     .choice span { display: none; }
 
-    #use-sample {
-      display: inline-block;
-      margin: 22px auto 0;
-      padding: 10px 16px;
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      border-radius: 999px;
-      background: rgba(255, 252, 247, 0.9);
+    .tool {
+      width: min(820px, 100%);
+      margin: 0 auto;
+      padding: 28px 22px 24px;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(14, 11, 9, 0.5);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.32);
+      backdrop-filter: blur(18px);
+    }
+    .tool-kicker {
+      margin: 0;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: rgba(248, 245, 240, 0.62);
+    }
+    .tool-title {
+      margin: 8px 0 0;
+      font-family: Georgia, "Palatino Linotype", serif;
+      font-size: clamp(32px, 4vw, 44px);
+      font-weight: 500;
+      color: #f8f5f0;
+    }
+    .tool-line {
+      margin: 8px auto 0;
+      max-width: 46ch;
+      color: rgba(248, 245, 240, 0.78);
+      font-size: 16px;
+      line-height: 1.45;
+    }
+    .preloads {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .preloads button {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      min-height: 92px;
+      padding: 16px 16px 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 252, 247, 0.94);
       color: #1c1915;
-      font-size: 14px;
+      text-align: left;
+    }
+    .preloads button:hover { background: #fff; }
+    .preloads strong { font-size: 16px; }
+    .preloads span { font-size: 13px; line-height: 1.35; color: rgba(28, 25, 21, 0.68); }
+    .tool .dropzone {
+      width: 100%;
+      margin-top: 14px;
+      border-radius: 18px;
+    }
+    .tool .choices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .tool .choice {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      min-height: 118px;
+      padding: 14px;
+      border-radius: 18px;
+      text-align: left;
+    }
+    .tool .choice span {
+      display: block;
+      font-size: 13px;
+      line-height: 1.35;
+      font-weight: 450;
+      color: rgba(255, 248, 240, 0.74);
     }
 
     .topbar {
@@ -686,7 +770,8 @@
       .figure-sheet { max-height: calc(100vh - 20px); }
       .figure-sheet img { max-height: 68vh; }
       .figure-sheet .row { flex-direction: column; align-items: stretch; }
-      .home-notes { grid-template-columns: 1fr; }
+      .home-notes, .tool .choices { grid-template-columns: 1fr; }
+      .tool { padding: 20px 14px 16px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .figure-cursor { transition: none; }
@@ -946,32 +1031,46 @@
   <div class="shell">
     <section id="view-home" class="home">
       <div id="intro" class="intro">
+        <h1>Read faster. Think for yourself.</h1>
+        <p class="lede">Intelligent reading that adapts to you and your content.</p>
+        <p class="plain">FlashRead is a speed reader for a long document. It moves through ordinary sentences, slows down when the language gets harder, and stops on a chart so you can look at the real figure.</p>
+        <div class="home-notes">
+          <section>
+            <h2>What is FlashRead?</h2>
+            <p>Adaptive speed reading that adjusts to different types of information.</p>
+          </section>
+          <section>
+            <h2>Why I built it</h2>
+            <p>I love reading, but I'm slow. I want to synthesize information myself.</p>
+          </section>
+          <section>
+            <h2>The benefit</h2>
+            <p>Less time reading. More time thinking.</p>
+          </section>
+          <section>
+            <h2>Who it's for</h2>
+            <p>Students, professionals and curious minds who want to read more.</p>
+          </section>
+          <section>
+            <h2>How it's different</h2>
+            <p>Intelligent pacing, contextual reading and guided visual explanations.</p>
+          </section>
+        </div>
         <button id="intro-go" type="button">Click to Begin</button>
       </div>
-      <div id="home-main" hidden>
-      <h1>Read faster. Think for yourself.</h1>
-      <p class="lede">Intelligent reading that adapts to you and your content.</p>
-      <div class="home-notes">
-        <section>
-          <h2>What is FlashRead?</h2>
-          <p>Adaptive speed reading that adjusts to different types of information.</p>
-        </section>
-        <section>
-          <h2>Why I built it</h2>
-          <p>I love reading, but I'm slow. I want to synthesize information myself.</p>
-        </section>
-        <section>
-          <h2>The benefit</h2>
-          <p>Less time reading. More time thinking.</p>
-        </section>
-        <section>
-          <h2>Who it's for</h2>
-          <p>Students, professionals and curious minds who want to read more.</p>
-        </section>
-        <section>
-          <h2>How it's different</h2>
-          <p>Intelligent pacing, contextual reading and guided visual explanations.</p>
-        </section>
+      <div id="home-main" class="tool" hidden>
+      <p class="tool-kicker">FlashRead</p>
+      <h2 class="tool-title">Start a reading</h2>
+      <p class="tool-line">Open a ready-made reading, or drop your own PDF, slides, or Word file.</p>
+      <div class="preloads">
+        <button id="use-sample" type="button">
+          <strong>Text-heavy reading</strong>
+          <span>A policy memo, mostly prose.</span>
+        </button>
+        <button id="use-figures" type="button">
+          <strong>Charts and figures</strong>
+          <span>A case study with graphs and tables.</span>
+        </button>
       </div>
       <div id="dropzone" class="dropzone" tabindex="0">
         <div class="search-copy">
@@ -985,20 +1084,19 @@
         <button class="choice" type="button" data-mode="read">
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h7M20 16h7"/><circle cx="16" cy="16" r="3.2"/></svg>
           <strong>Speed read</strong>
-          <span>Read one word at a time, with your place and the surrounding text in view.</span>
+          <span>One word at a time, with the page beside you.</span>
         </button>
         <button class="choice" type="button" data-mode="summary">
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 6h14l6 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M20 6v6h6M9 16h12M9 21h8"/></svg>
           <strong>Summarize</strong>
-          <span>Generate a short AI summary, then speed-read that summary.</span>
+          <span>A short summary you can speed-read.</span>
         </button>
         <button class="choice" type="button" data-mode="podcast">
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5a5 5 0 0 1 5 5v6a5 5 0 0 1-10 0v-6a5 5 0 0 1 5-5z"/><path d="M8 15a8 8 0 0 0 16 0M16 23v4M12 27h8"/></svg>
           <strong>Turn it into a podcast</strong>
-          <span>Turn the document into a short narration you can play.</span>
+          <span>A short narration of the document.</span>
         </button>
       </div>
-      <button id="use-sample" type="button">no pdf, tap here to load a sample</button>
       </div>
     </section>
 
@@ -3861,18 +3959,24 @@
         });
       }
     });
-    document.querySelector("#use-sample").addEventListener("click", function () {
-      setHomeStatus("Opening the sample…");
+    function openPreload(path, filename, label) {
+      setHomeStatus("Opening the " + label + "…");
       readAfterLoad = true;
-      fetch("media/sample-reading.pdf").then(function (response) {
+      fetch(path).then(function (response) {
         if (!response.ok) throw new Error("missing");
         return response.arrayBuffer();
       }).then(function (buffer) {
-        loadFile(new File([buffer], "sample-reading.pdf", { type: "application/pdf" }));
+        loadFile(new File([buffer], filename, { type: "application/pdf" }));
       }).catch(function () {
         readAfterLoad = false;
-        setHomeStatus("The sample PDF could not be opened.");
+        setHomeStatus("That reading could not be opened.");
       });
+    }
+    document.querySelector("#use-sample").addEventListener("click", function () {
+      openPreload("media/sample-reading.pdf", "sample-reading.pdf", "text reading");
+    });
+    document.querySelector("#use-figures").addEventListener("click", function () {
+      openPreload("media/eeft-case.pdf", "eeft-case.pdf", "case study");
     });
     quizNext.addEventListener("click", function () {
       if (!quiz) return;
