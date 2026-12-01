@@ -18,7 +18,8 @@
       person_profiles: "identified_only",
       session_recording: {
         maskAllInputs: true,
-        maskTextSelector: "#word, #word *, #context, #context *, #page-preview, #page-preview *, #summary, #summary-note, #quiz, #quiz *, #status, #home-status, #podcast-status, .ph-mask"
+        maskTextSelector: "#word, #word *, #context, #context *, #page-preview, #page-preview *, #summary, #summary-note, #quiz, #quiz *, #status, #home-status, #podcast-status, #pause-sentence, #pause-sentence *, #stat-section, #figure-caption, #figure-overlay, .ph-mask",
+        blockSelector: "#figure-image"
       },
       loaded: function (ph) {
         ph.register({ page_type: "local_app" });
@@ -564,6 +565,91 @@
     }
 
     #view-read .wordline .orp { color: #ff5a45; }
+    #view-read .wordline.phrase,
+    #view-read .wordline.heading-unit {
+      font-size: clamp(22px, 3vw, 36px);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    #view-read .wordline.phrase .orp,
+    #view-read .wordline.heading-unit .orp {
+      flex: 0 1 auto;
+      max-width: 22ch;
+      white-space: normal;
+      text-align: center;
+    }
+    #view-read .wordline.heading-unit .orp { color: #f7f2ea; }
+
+    .presets { display: flex; justify-content: center; gap: 8px; margin: 0 0 14px; }
+    .presets button[aria-pressed="true"] {
+      background: #f4efe6;
+      color: #141210;
+      border-color: #f4efe6;
+    }
+    .read-settings {
+      margin-top: 14px;
+      text-align: left;
+      font-size: 14px;
+    }
+    .read-settings summary { cursor: pointer; }
+    .read-settings label, .read-settings select { font-size: 14px; }
+    .read-settings .stack { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 10px; }
+    .pause-sentence {
+      margin: 8px auto 0;
+      max-width: 46ch;
+      min-height: 0;
+      text-align: center;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+    #view-read .pause-sentence { color: rgba(244, 239, 230, 0.86); }
+
+    .figure-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(8, 7, 6, 0.78);
+    }
+    .figure-sheet {
+      width: min(880px, 100%);
+      max-height: calc(100vh - 40px);
+      overflow: auto;
+      padding: 18px 18px 16px;
+      border-radius: 18px;
+      background: #f7f3ea;
+      color: #1c1915;
+    }
+    .figure-sheet img {
+      display: block;
+      width: 100%;
+      max-height: 58vh;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 8px;
+    }
+    .figure-sheet img.zoomed { max-height: none; }
+    #figure-caption { margin: 12px 0 0; line-height: 1.45; }
+    .figure-sheet .row { margin-top: 14px; }
+    @media (max-width: 800px) {
+      .figure-overlay { padding: 10px; align-items: stretch; }
+      .figure-sheet { max-height: calc(100vh - 20px); }
+      .figure-sheet img { max-height: 68vh; }
+      .figure-sheet .row { flex-direction: column; align-items: stretch; }
+    }
+    #stat-section {
+      max-width: 28ch;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    #stat-section:empty { display: none; }
+    .context .seek { cursor: pointer; }
 
     #view-read .stats {
       color: rgba(244, 239, 230, 0.46);
@@ -855,6 +941,11 @@
       <section id="view-read" class="read-stage" hidden>
         <div class="panel">
         <p id="reader-kicker" class="kicker">Reading the document</p>
+        <div class="presets" role="group" aria-label="Reading mode">
+          <button id="preset-skim" class="quiet" type="button" data-preset="skim">Skim</button>
+          <button id="preset-read" class="quiet" type="button" data-preset="read" aria-pressed="true">Read</button>
+          <button id="preset-learn" class="quiet" type="button" data-preset="learn">Learn</button>
+        </div>
         <div class="stage" aria-hidden="false">
           <p id="word" class="wordline ph-mask">
             <span id="word-pre" class="pre"></span><span id="word-orp" class="orp"></span><span id="word-post" class="post"></span>
@@ -868,11 +959,14 @@
           <span id="stat-position"></span>
           <span id="stat-page"></span>
           <span id="stat-remaining"></span>
+          <span id="stat-section" class="ph-mask"></span>
         </div>
+        <p id="pause-sentence" class="pause-sentence ph-mask" hidden></p>
+        <button id="pause-more" class="quiet" type="button" hidden>Paragraph</button>
         <div class="controls">
           <button id="play" class="primary" type="button">Play</button>
           <button id="pause" class="quiet" type="button">Pause</button>
-          <button id="rewind" class="quiet" type="button">Rewind 10 words</button>
+          <button id="rewind" class="quiet" type="button">Previous sentence</button>
           <button id="quiz-from-read" class="quiet" type="button">Test My Understanding</button>
           <button id="toggle-preview" class="quiet" type="button">Hide page</button>
         </div>
@@ -884,13 +978,33 @@
             <input id="font-size" type="range" min="36" max="96" step="2" value="64" />
           </label>
         </div>
-        <label class="check"><input id="sentence-pause" type="checkbox" /> Pause briefly at sentences</label>
+        <details id="read-settings" class="read-settings">
+          <summary>Settings</summary>
+          <div class="stack">
+            <label>Pace
+              <select id="pace-mode">
+                <option value="adaptive" selected>Adaptive</option>
+                <option value="fixed">Fixed</option>
+              </select>
+            </label>
+            <label>Document
+              <select id="clean-level">
+                <option value="original">Original</option>
+                <option value="clean" selected>Clean</option>
+                <option value="essential">Essential</option>
+              </select>
+            </label>
+            <label class="check"><input id="sentence-pause" type="checkbox" checked /> Pause briefly at the end of sentences</label>
+            <button id="rewind-words" class="quiet" type="button">Rewind 10 words</button>
+          </div>
+          <p class="hint">Clean skips repeated headers, page numbers, and a bibliography. Essential also skips bare links and citation-only lines.</p>
+        </details>
         <p id="status" class="hint ph-mask">Ready.</p>
         <div class="context-wrap">
           <button id="toggle-context" class="quiet" type="button">Hide surrounding text</button>
           <div id="context" class="context ph-mask"></div>
         </div>
-        <p class="hint">Space plays or pauses. Left arrow rewinds 10 words. Right arrow moves forward 10 words.</p>
+        <p class="hint">Space plays or pauses. Left arrow goes to the previous sentence. Right arrow goes to the next sentence.</p>
         </div>
         <aside id="page-preview-wrap" class="dummy-sheet">
           <div id="page-preview" class="dummy-page ph-mask" aria-label="Page preview">
@@ -957,6 +1071,22 @@
       </section>
     </div>
 
+    <div id="figure-overlay" class="figure-overlay" hidden>
+      <div class="figure-sheet" role="dialog" aria-modal="true" aria-labelledby="figure-caption">
+        <p id="figure-kicker" class="kicker">Figure</p>
+        <img id="figure-image" alt="" />
+        <p id="figure-caption" class="ph-mask"></p>
+        <div class="row">
+          <button id="figure-prev" class="quiet" type="button">Previous figure</button>
+          <button id="figure-next" class="quiet" type="button">Next figure</button>
+          <button id="figure-zoom" class="quiet" type="button">Zoom</button>
+          <button id="figure-page" class="quiet" type="button">Full page</button>
+          <button id="figure-skip" class="quiet" type="button">Skip</button>
+          <button id="figure-resume" class="primary" type="button">Resume Reading</button>
+        </div>
+      </div>
+    </div>
+
     <p class="fine">Playback counts go to PostHog. The PDF text, file name, summary, narration script, and quiz text do not. A scanned PDF has no extractable words.</p>
     <div class="replay-bar" id="replay-bar">
       <p id="replay-text">FlashRead can record this visit for product testing. Document text, summaries, and quizzes are masked. Recording stays off until you allow it.</p>
@@ -998,6 +1128,12 @@
     var fontInput = document.querySelector("#font-size");
     var fontValue = document.querySelector("#font-value");
     var sentencePause = document.querySelector("#sentence-pause");
+    var statSection = document.querySelector("#stat-section");
+    var pauseSentence = document.querySelector("#pause-sentence");
+    var pauseMore = document.querySelector("#pause-more");
+    var paceSelect = document.querySelector("#pace-mode");
+    var cleanSelect = document.querySelector("#clean-level");
+    var rewindWords = document.querySelector("#rewind-words");
     var statusEl = document.querySelector("#status");
     var readerKicker = document.querySelector("#reader-kicker");
     var contextEl = document.querySelector("#context");
@@ -1037,6 +1173,17 @@
     var scrubbing = false;
     var contextVisible = true;
     var previewVisible = true;
+    var paceMode = "adaptive";
+    var cleanLevel = "clean";
+    var readPreset = "read";
+    var playUnits = [];
+    var unitsFor = null;
+    var pauseExpanded = false;
+    var figureScan = 0;
+    var pageRenders = {};
+    var figureZoomed = false;
+    var figureFullPage = false;
+    var activeFigure = null;
     var previewTokens = null;
     var previewPageKey = "";
     var previewNodes = [];
@@ -1280,10 +1427,11 @@
         }
         var span = document.createElement("span");
         span.textContent = token.text + " ";
-        if (n === reader.index) {
-          span.className = "current";
-          current = span;
-        }
+        span.className = "seek";
+        span.setAttribute("data-i", String(n));
+        var activeUnit = unitAt(reader.index);
+        if (activeUnit && n >= activeUnit.start && n < activeUnit.end) span.classList.add("current");
+        if (n === reader.index) current = span;
         contextEl.appendChild(span);
       }
       if (!current) return;
@@ -1299,9 +1447,12 @@
       if (!tokens.length) return;
       if (reader.index < 0) reader.index = 0;
       if (reader.index > tokens.length - 1) reader.index = tokens.length - 1;
-      places[activeSource] = reader.index;
+      ensureUnits();
       var token = tokens[reader.index];
-      renderWord(token.text);
+      if (activeSource === "document" && token && token.sourceIndex !== undefined) places.document = token.sourceIndex;
+      else places[activeSource] = reader.index;
+      renderCurrentUnit(unitAt(reader.index), token);
+      if (statSection) statSection.textContent = activeSource === "document" ? sectionFor(reader.index) : "";
       var pct = Math.round(((reader.index + 1) / tokens.length) * 100);
       statPercent.textContent = pct + "%";
       statPosition.textContent = "Word " + (reader.index + 1) + " of " + tokens.length;
@@ -1318,6 +1469,7 @@
       if (!scrubbing) scrub.value = String(reader.index);
       renderContext();
       renderPreview();
+      renderPauseContext();
       refreshControls();
       if (activeSource === "document") writeSavedPlace();
     }
@@ -1372,12 +1524,13 @@
         dummyLabel.textContent = "Page " + key;
       }
       var frag = document.createDocumentFragment();
-      var tokens = reader.tokens;
+      var tokens = sheetTokens();
       for (var i = 0; i < tokens.length; i++) {
         var page = tokens[i].page ? String(tokens[i].page) : "";
         if (key !== "all" && page !== key) continue;
         var span = document.createElement("span");
         span.textContent = tokens[i].text + " ";
+        span.setAttribute("data-sheet", String(i));
         previewNodes[i] = span;
         frag.appendChild(span);
       }
@@ -1386,13 +1539,14 @@
 
     function renderPreview() {
       if (!previewVisible || !reader.tokens.length) return;
+      var sheet = sheetTokens();
       var key = previewKey(reader.index);
-      if (reader.tokens !== previewTokens || key !== previewPageKey) {
-        previewTokens = reader.tokens;
+      if (sheet !== previewTokens || key !== previewPageKey) {
+        previewTokens = sheet;
         previewPageKey = key;
         buildDummyPage(key);
       }
-      var current = previewNodes[reader.index];
+      var current = previewNodes[sheetIndex()];
       if (!current) return;
       if (previewCurrent) previewCurrent.classList.remove("current");
       current.classList.add("current");
@@ -1421,33 +1575,897 @@
       }
     }
 
-    function delayFor(token) {
-      var ms = 60000 / Number(speedInput.value);
-      if (sentencePause.checked && token && /[.!?]["')\]]*$/.test(token.text)) ms += 280;
-      return ms;
+    var COMMON = { the: 1, a: 1, an: 1, of: 1, to: 1, and: 1, in: 1, is: 1, it: 1, that: 1, for: 1, on: 1, with: 1, as: 1, at: 1, by: 1, from: 1, or: 1, be: 1, are: 1, was: 1, were: 1, this: 1, but: 1, not: 1, have: 1, has: 1, had: 1, you: 1, your: 1, we: 1, they: 1, their: 1, i: 1, if: 1, so: 1, than: 1, then: 1, into: 1, its: 1, can: 1, will: 1, just: 1, about: 1, which: 1, who: 1, what: 1, when: 1, there: 1, been: 1, more: 1, also: 1 };
+    var MONTHS = { january: 1, february: 1, march: 1, april: 1, may: 1, june: 1, july: 1, august: 1, september: 1, october: 1, november: 1, december: 1, jan: 1, feb: 1, mar: 1, apr: 1, jun: 1, jul: 1, aug: 1, sep: 1, sept: 1, oct: 1, nov: 1, dec: 1 };
+    var MAGNITUDE = { thousand: 1, million: 1, billion: 1, trillion: 1, hundred: 1 };
+    var PHRASES = [
+      ["net", "present", "value"],
+      ["economies", "of", "scale"],
+      ["federal", "reserve"],
+      ["interest", "rate"],
+      ["cash", "flow"],
+      ["basis", "points"],
+      ["income", "statement"],
+      ["balance", "sheet"],
+      ["machine", "learning"],
+      ["artificial", "intelligence"]
+    ];
+
+    function stem(text) {
+      return String(text || "").replace(/^[^A-Za-z0-9$]+|[^A-Za-z0-9%$]+$/g, "");
+    }
+
+    function isSentenceEnd(text) {
+      return /[.!?]["')\]]*$/.test(text || "");
+    }
+
+    function pauseKind(text) {
+      if (isSentenceEnd(text)) return "sentence";
+      if (/[;:]["')\]]*$/.test(text || "")) return "semi";
+      if (/,$/.test(text || "")) return "comma";
+      return "";
+    }
+
+    function wordWeight(text) {
+      var raw = stem(text);
+      var lower = raw.toLowerCase();
+      if (!raw) return 1;
+      if (COMMON[lower]) return 0.55;
+      if (/^[A-Z]{2,6}$/.test(raw)) return 1.4;
+      if (/[$€£]/.test(text) || /\d/.test(raw)) return /[.%]/.test(text) || raw.replace(/[^\d]/g, "").length >= 4 ? 1.55 : 1.3;
+      if (raw.length <= 2) return 0.65;
+      if (raw.length >= 13) return 1.5;
+      if (raw.length >= 9) return 1.25;
+      return 1;
+    }
+
+    function isNumberToken(text) {
+      return /^[$€£]?\d+(\.\d+)?%?$/.test(stem(text).replace(/,/g, ""));
+    }
+
+    function isNameWord(text) {
+      var raw = stem(text);
+      if (!raw || COMMON[raw.toLowerCase()] || MONTHS[raw.toLowerCase()]) return false;
+      return /^[A-Z][a-zA-Z.'’-]+$/.test(raw);
+    }
+
+    function canJoin(a, b) {
+      if (!a || !b) return false;
+      if (a.role === "heading" || b.role === "heading") return false;
+      if (a.page && b.page && a.page !== b.page) return false;
+      return true;
+    }
+
+    function matchPhrase(tokens, i) {
+      for (var p = 0; p < PHRASES.length; p++) {
+        var phrase = PHRASES[p];
+        if (i + phrase.length > tokens.length) continue;
+        var ok = true;
+        for (var k = 0; k < phrase.length; k++) {
+          if (!canJoin(tokens[i], tokens[i + k]) || stem(tokens[i + k].text).toLowerCase() !== phrase[k]) ok = false;
+        }
+        if (ok) return i + phrase.length;
+      }
+      return 0;
+    }
+
+    function phraseEnd(tokens, i) {
+      var listed = matchPhrase(tokens, i);
+      if (listed) return listed;
+      var max = Math.min(tokens.length, i + 5);
+      var word = stem(tokens[i].text).toLowerCase();
+      if (MONTHS[word]) {
+        var day = tokens[i + 1] && canJoin(tokens[i], tokens[i + 1]) ? stem(tokens[i + 1].text) : "";
+        if (/^\d{1,2}$/.test(day)) {
+          var end = i + 2;
+          if (tokens[i + 2] && canJoin(tokens[i], tokens[i + 2]) && /^\d{4}$/.test(stem(tokens[i + 2].text))) end = i + 3;
+          return end;
+        }
+        if (/^\d{4}$/.test(day)) return i + 2;
+      }
+      if (isNumberToken(tokens[i].text)) {
+        var endNum = i + 1;
+        var next = tokens[endNum];
+        if (next && canJoin(tokens[i], next) && MAGNITUDE[stem(next.text).toLowerCase()]) {
+          endNum += 1;
+          var after = tokens[endNum];
+          if (after && canJoin(tokens[i], after) && /^(shares|dollars|euros|pounds|units|people|users|customers)$/i.test(stem(after.text))) endNum += 1;
+        } else if (next && canJoin(tokens[i], next) && /^(percent|percentage)$/i.test(stem(next.text))) {
+          endNum += 1;
+        } else if (next && canJoin(tokens[i], next) && /^basis$/i.test(stem(next.text)) && tokens[endNum + 1] && /^points$/i.test(stem(tokens[endNum + 1].text))) {
+          endNum += 2;
+        }
+        if (endNum > i + 1) return endNum;
+      }
+      if (isNameWord(tokens[i].text)) {
+        var endName = i + 1;
+        while (endName < max && canJoin(tokens[i], tokens[endName]) && isNameWord(tokens[endName].text)) endName += 1;
+        if (endName > i + 1) return endName;
+      }
+      return i + 1;
+    }
+
+    function makeUnit(tokens, start, end, kind) {
+      var slice = tokens.slice(start, end);
+      var weight = 0;
+      for (var n = 0; n < slice.length; n++) weight += wordWeight(slice[n].text);
+      return {
+        start: start,
+        end: end,
+        kind: kind,
+        tokens: slice,
+        weight: weight,
+        words: slice.length,
+        pause: pauseKind(slice.length ? slice[slice.length - 1].text : ""),
+        paragraph: !!(slice[0] && slice[0].paragraph && kind !== "heading"),
+        mean: 1
+      };
+    }
+
+    function buildUnits(tokens) {
+      var units = [];
+      var i = 0;
+      while (i < tokens.length) {
+        if (tokens[i].role === "heading") {
+          var hEnd = i + 1;
+          while (hEnd < tokens.length && tokens[hEnd].role === "heading" && tokens[hEnd].line === tokens[i].line) hEnd += 1;
+          units.push(makeUnit(tokens, i, hEnd, "heading"));
+          i = hEnd;
+          continue;
+        }
+        var end = phraseEnd(tokens, i);
+        if (end <= i) end = i + 1;
+        units.push(makeUnit(tokens, i, end, end - i > 1 ? "phrase" : "word"));
+        i = end;
+      }
+      var weight = 0;
+      var words = 0;
+      for (var n = 0; n < units.length; n++) {
+        weight += units[n].weight;
+        words += units[n].words;
+      }
+      var mean = words ? weight / words : 1;
+      if (!(mean > 0)) mean = 1;
+      for (var u = 0; u < units.length; u++) units[u].mean = mean;
+      return units;
+    }
+
+    function ensureUnits() {
+      if (unitsFor !== reader.tokens) {
+        playUnits = buildUnits(reader.tokens);
+        unitsFor = reader.tokens;
+      }
+    }
+
+    function unitAt(index) {
+      for (var i = 0; i < playUnits.length; i++) {
+        if (index >= playUnits[i].start && index < playUnits[i].end) return playUnits[i];
+      }
+      return playUnits.length ? playUnits[playUnits.length - 1] : null;
+    }
+
+    function sectionFor(index) {
+      var title = "";
+      for (var i = 0; i < playUnits.length; i++) {
+        if (playUnits[i].start > index) break;
+        if (playUnits[i].kind === "heading") {
+          title = playUnits[i].tokens.map(function (token) { return token.text; }).join(" ");
+        }
+      }
+      return title;
+    }
+
+    function paceFactor() {
+      if (readPreset === "skim") return 0.85;
+      if (readPreset === "learn") return 1.2;
+      return 1;
+    }
+
+    function delayForUnit(unit, wpm, isolated) {
+      var base = 60000 / Number(wpm || speedInput.value || 300);
+      if (!unit) return base;
+      var adaptive = isolated || paceMode !== "fixed";
+      var factor = isolated ? 1 : paceFactor();
+      var pauseScale = isolated ? 1 : (readPreset === "skim" ? 0.4 : (readPreset === "learn" ? 1.3 : 1));
+      if (!adaptive) {
+        var fixed = base * unit.words;
+        if (!isolated && sentencePause && sentencePause.checked && unit.pause === "sentence") fixed += 280;
+        return Math.max(40, fixed);
+      }
+      var mean = unit.mean || 1;
+      var ms = base * (unit.weight / mean) * factor;
+      if (unit.pause === "comma") ms += 140 * pauseScale;
+      else if (unit.pause === "semi") ms += 220 * pauseScale;
+      else if (unit.pause === "sentence" && sentencePause && sentencePause.checked) ms += 320 * pauseScale;
+      if (unit.paragraph) ms += 260 * pauseScale;
+      if (unit.kind === "heading") ms += 640 * pauseScale;
+      return Math.max(40, ms);
+    }
+
+    function renderCurrentUnit(unit, token) {
+      var text = token ? token.text : "";
+      var phrase = false;
+      var heading = false;
+      if (unit && unit.tokens.length && (unit.kind === "heading" || unit.tokens.length > 1)) {
+        text = unit.tokens.map(function (item) { return item.text; }).join(" ");
+        phrase = unit.kind !== "heading";
+        heading = unit.kind === "heading";
+      } else if (unit && unit.tokens.length) {
+        text = unit.tokens[0].text;
+      }
+      var line = wordPre.parentNode;
+      line.classList.toggle("phrase", phrase);
+      line.classList.toggle("heading-unit", heading);
+      if (phrase || heading) {
+        wordPre.textContent = "";
+        wordOrp.textContent = text;
+        wordPost.textContent = "";
+      } else {
+        renderWord(text);
+      }
+    }
+
+    function sentenceBounds(index) {
+      var start = index;
+      while (start > 0 && !isSentenceEnd(reader.tokens[start - 1].text)) start -= 1;
+      var end = index;
+      while (end < reader.tokens.length - 1 && !isSentenceEnd(reader.tokens[end].text)) end += 1;
+      return { start: start, end: end };
+    }
+
+    function paragraphBounds(index) {
+      var start = index;
+      while (start > 0 && !reader.tokens[start].paragraph) start -= 1;
+      var end = index;
+      while (end < reader.tokens.length - 1 && !(reader.tokens[end + 1] && reader.tokens[end + 1].paragraph)) end += 1;
+      if (end - start > 90) {
+        start = Math.max(0, index - 40);
+        end = Math.min(reader.tokens.length - 1, index + 40);
+      }
+      return { start: start, end: end };
+    }
+
+    function textBetween(bounds) {
+      var parts = [];
+      for (var i = bounds.start; i <= bounds.end && i < reader.tokens.length; i++) parts.push(reader.tokens[i].text);
+      return parts.join(" ");
+    }
+
+    function renderPauseContext() {
+      if (!pauseSentence) return;
+      var show = !reader.playing && currentMode === "read" && reader.tokens.length > 0;
+      pauseSentence.hidden = !show;
+      if (pauseMore) pauseMore.hidden = !show;
+      if (!show) {
+        pauseSentence.textContent = "";
+        return;
+      }
+      var bounds = pauseExpanded ? paragraphBounds(reader.index) : sentenceBounds(reader.index);
+      pauseSentence.textContent = textBetween(bounds);
+      if (pauseMore) pauseMore.textContent = pauseExpanded ? "Sentence" : "Paragraph";
+    }
+
+    function filteredTokens() {
+      var source = doc.tokens || [];
+      if (!source.length) return [];
+      if (cleanLevel === "original") return source;
+      var kept = [];
+      for (var i = 0; i < source.length; i++) {
+        var token = source[i];
+        if (token.chrome || token.biblio) continue;
+        if (cleanLevel === "essential" && (token.url || token.citation)) continue;
+        kept.push(token);
+      }
+      return kept.length ? kept : source;
+    }
+
+    function indexForSource(sourceIndex) {
+      var next = 0;
+      for (var i = 0; i < reader.tokens.length; i++) {
+        var at = reader.tokens[i].sourceIndex;
+        if (at === undefined || at === null) return Math.max(0, Math.min(sourceIndex, reader.tokens.length - 1));
+        if (at >= sourceIndex) return i;
+        next = i;
+      }
+      return next;
+    }
+
+    function sheetTokens() {
+      if (activeSource === "document" && doc.tokens.length) return doc.tokens;
+      return reader.tokens;
+    }
+
+    function sheetIndex() {
+      var token = reader.tokens[reader.index];
+      if (activeSource === "document" && token && token.sourceIndex !== undefined) return token.sourceIndex;
+      return reader.index;
+    }
+
+    function lineHeightOf(line) {
+      var h = 0;
+      for (var i = 0; i < line.tokens.length; i++) if (line.tokens[i].h > h) h = line.tokens[i].h;
+      return h;
+    }
+
+    function annotateDocument(tokens) {
+      var lines = [];
+      var current = null;
+      for (var i = 0; i < tokens.length; i++) {
+        var token = tokens[i];
+        token.sourceIndex = i;
+        var y = token.y || 0;
+        if (!current || current.page !== token.page || Math.abs(current.y - y) > 3) {
+          current = { page: token.page, y: y, tokens: [], text: "" };
+          lines.push(current);
+        }
+        token.line = lines.length - 1;
+        current.tokens.push(token);
+      }
+      var counts = {};
+      var loneBuckets = {};
+      for (var n = 0; n < lines.length; n++) {
+        var line = lines[n];
+        line.text = line.tokens.map(function (item) { return item.text; }).join(" ").replace(/\s+/g, " ").trim();
+        line.norm = line.text.toLowerCase().replace(/\s+/g, " ");
+        if (line.norm.length >= 2) {
+          if (!counts[line.norm]) counts[line.norm] = {};
+          counts[line.norm][line.page] = true;
+        }
+        if (/^\d{1,4}$/.test(line.norm)) {
+          var bucket = String(Math.round((line.y || 0) / 12));
+          loneBuckets[bucket] = (loneBuckets[bucket] || 0) + 1;
+        }
+      }
+      var heights = [];
+      for (var h = 0; h < tokens.length; h++) if (tokens[h].h > 0) heights.push(tokens[h].h);
+      heights.sort(function (a, b) { return a - b; });
+      var median = heights.length ? heights[Math.floor(heights.length / 2)] : 10;
+      var inBiblio = false;
+      for (var L = 0; L < lines.length; L++) {
+        var row = lines[L];
+        var pages = counts[row.norm] ? Object.keys(counts[row.norm]).length : 0;
+        var repeated = pages >= 3 && row.norm.length <= 160;
+        var pageLabel = /^(page\s+)?\d{1,4}\s+of\s+\d{1,4}$/.test(row.norm) || /^page\s+\d{1,4}$/.test(row.norm);
+        var loneNumber = /^\d{1,4}$/.test(row.norm) && loneBuckets[String(Math.round((row.y || 0) / 12))] >= 3;
+        var copyright = /©|all rights reserved/.test(row.norm) || /^confidential$/.test(row.norm) || /copyright\s+(©|\d{4})/.test(row.norm);
+        row.chrome = repeated || pageLabel || loneNumber || copyright;
+        row.url = /^https?:\/\/\S+$/.test(row.norm) || /^www\.\S+$/.test(row.norm);
+        row.citation = /^\(?\s*[a-z]+,\s*\d{4}[a-z]?\s*\)?[.]?$/.test(row.norm) || /^\[\d+\]$/.test(row.norm);
+        var refHeading = /^(references|bibliography|works cited)$/.test(row.norm);
+        if (refHeading) {
+          inBiblio = true;
+          row.biblio = false;
+          row.heading = true;
+        } else if (inBiblio) {
+          var looksLikeEntry = row.tokens.length <= 40 && (/\b(19|20)\d{2}\b/.test(row.norm) || /^\[\d+\]/.test(row.norm) || /\bpp?\.\s*\d+/.test(row.norm));
+          if (row.tokens.length > 18 && !looksLikeEntry) inBiblio = false;
+          else row.biblio = true;
+        }
+        if (!row.heading) {
+          var taller = lineHeightOf(row) >= median * 1.18 && row.tokens.length <= 10 && !/[.!?]\s*$/.test(row.text);
+          var caps = row.tokens.length <= 8 && row.text.length > 3 && row.text.length < 48 && /^[A-Z0-9][A-Z0-9 \-:]+$/.test(row.text);
+          row.heading = !row.chrome && !row.biblio && (taller || caps || refHeading);
+        }
+        if (row.chrome) row.heading = false;
+        for (var t = 0; t < row.tokens.length; t++) {
+          row.tokens[t].role = row.heading ? "heading" : "body";
+          row.tokens[t].chrome = !!row.chrome;
+          row.tokens[t].url = !!row.url;
+          row.tokens[t].citation = !!row.citation;
+          row.tokens[t].biblio = !!row.biblio;
+          row.tokens[t].paragraph = false;
+        }
+      }
+      var prev = null;
+      for (var p = 0; p < lines.length; p++) {
+        var here = lines[p];
+        if (!here.tokens.length) continue;
+        if (prev && here.page !== prev.page) here.tokens[0].paragraph = true;
+        else if (prev && prev.y && here.y && prev.y - here.y > Math.max(lineHeightOf(here), 8) * 1.85) here.tokens[0].paragraph = true;
+        prev = here;
+      }
+      return tokens;
+    }
+
+    function previousSentence() {
+      if (!reader.tokens.length) return;
+      var bounds = sentenceBounds(reader.index);
+      var target = bounds.start;
+      if (reader.index === bounds.start && bounds.start > 0) target = sentenceBounds(bounds.start - 1).start;
+      var moved = target !== reader.index;
+      reader.index = target;
+      renderReader();
+      if (moved) track("sentence_replayed", { wpm: Number(speedInput.value), source: activeSource, reading_mode: readPreset });
+      if (reader.playing) scheduleAdvance();
+      else setStatus(moved ? "Paused at the start of the sentence." : "Already at the first sentence.");
+    }
+
+    function nextSentence() {
+      if (!reader.tokens.length) return;
+      var bounds = sentenceBounds(reader.index);
+      var target = Math.min(reader.tokens.length - 1, bounds.end + 1);
+      if (target === reader.index) {
+        setStatus("Already at the last sentence.");
+        return;
+      }
+      reader.index = target;
+      renderReader();
+      if (reader.playing) scheduleAdvance();
+      else setStatus("Paused.");
+    }
+
+    function rebuildPlay() {
+      if (activeSource !== "document" || !doc.tokens.length) {
+        unitsFor = null;
+        ensureUnits();
+        if (currentMode === "read") renderReader();
+        if (reader.playing) scheduleAdvance();
+        return;
+      }
+      var sourceIndex = reader.tokens[reader.index] && reader.tokens[reader.index].sourceIndex !== undefined ? reader.tokens[reader.index].sourceIndex : (places.document || 0);
+      reader.tokens = filteredTokens();
+      unitsFor = null;
+      reader.index = indexForSource(sourceIndex);
+      ensureUnits();
+      if (currentMode === "read") renderReader();
+      if (reader.playing) scheduleAdvance();
+    }
+
+    function paintPresets() {
+      var buttons = document.querySelectorAll(".presets button");
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-preset") === readPreset ? "true" : "false");
+      }
+    }
+
+    function applyPreset(name) {
+      readPreset = name;
+      cleanLevel = name === "skim" ? "essential" : "clean";
+      paceMode = "adaptive";
+      if (paceSelect) paceSelect.value = "adaptive";
+      if (cleanSelect) cleanSelect.value = cleanLevel;
+      paintPresets();
+      rebuildPlay();
+      track("reading_mode_selected", { reading_mode: name, wpm: Number(speedInput.value) });
+    }
+
+    function multiplyMatrix(m, n) {
+      return [
+        m[0] * n[0] + m[2] * n[1],
+        m[1] * n[0] + m[3] * n[1],
+        m[0] * n[2] + m[2] * n[3],
+        m[1] * n[2] + m[3] * n[3],
+        m[0] * n[4] + m[2] * n[5] + m[4],
+        m[1] * n[4] + m[3] * n[5] + m[5]
+      ];
+    }
+
+    function transformBox(ctm, box) {
+      var pts = [[box[0], box[1]], [box[0], box[3]], [box[2], box[1]], [box[2], box[3]]];
+      var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (var i = 0; i < pts.length; i++) {
+        var x = ctm[0] * pts[i][0] + ctm[2] * pts[i][1] + ctm[4];
+        var y = ctm[1] * pts[i][0] + ctm[3] * pts[i][1] + ctm[5];
+        if (x < minX) minX = x;
+        if (y < minY) minY = y;
+        if (x > maxX) maxX = x;
+        if (y > maxY) maxY = y;
+      }
+      return [minX, minY, maxX, maxY];
+    }
+
+    function pathBounds(arg) {
+      if (!arg) return null;
+      var minMax = arg[2];
+      if (minMax && minMax.length >= 4 && isFinite(minMax[0]) && isFinite(minMax[2]) && minMax[2] !== minMax[0] && minMax[3] !== minMax[1]) {
+        return [Math.min(minMax[0], minMax[2]), Math.min(minMax[1], minMax[3]), Math.max(minMax[0], minMax[2]), Math.max(minMax[1], minMax[3])];
+      }
+      var coords = arg[1];
+      if (!coords || !coords.length) return null;
+      var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity, seen = 0;
+      function take(x, y) {
+        if (typeof x !== "number" || typeof y !== "number" || !isFinite(x) || !isFinite(y)) return;
+        seen += 1;
+        if (x < minX) minX = x;
+        if (y < minY) minY = y;
+        if (x > maxX) maxX = x;
+        if (y > maxY) maxY = y;
+      }
+      if (typeof coords[0] === "number") {
+        for (var i = 0; i + 1 < coords.length; i += 2) take(coords[i], coords[i + 1]);
+      } else {
+        for (var s = 0; s < coords.length; s++) {
+          var part = coords[s];
+          if (!part) continue;
+          for (var j = 0; j + 1 < part.length; j += 2) take(part[j], part[j + 1]);
+        }
+      }
+      if (!seen) return null;
+      return [minX, minY, maxX, maxY];
+    }
+
+    function pathPointCount(arg) {
+      if (!arg || !arg[1]) return 0;
+      var coords = arg[1];
+      if (typeof coords[0] === "number") return coords.length;
+      var count = 0;
+      for (var i = 0; i < coords.length; i++) if (coords[i] && coords[i].length) count += coords[i].length;
+      return count;
+    }
+
+    function boxesOverlap(a, b, gap) {
+      return a[0] - gap < b[2] && a[2] + gap > b[0] && a[1] - gap < b[3] && a[3] + gap > b[1];
+    }
+
+    function unionBox(a, b) {
+      return [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])];
+    }
+
+    function clusterMarks(marks) {
+      var groups = marks.map(function (mark) {
+        return { rect: mark.rect.slice(), kind: mark.kind, count: 1, points: mark.points || 1 };
+      });
+      var changed = true;
+      while (changed) {
+        changed = false;
+        for (var i = 0; i < groups.length; i++) {
+          for (var j = i + 1; j < groups.length; j++) {
+            if (!boxesOverlap(groups[i].rect, groups[j].rect, 14)) continue;
+            groups[i].rect = unionBox(groups[i].rect, groups[j].rect);
+            groups[i].count += groups[j].count;
+            groups[i].points += groups[j].points;
+            if (groups[j].kind === "image") groups[i].kind = "image";
+            groups.splice(j, 1);
+            changed = true;
+            break;
+          }
+          if (changed) break;
+        }
+      }
+      return groups;
+    }
+
+    function usefulGraphic(rect, pageBox, kind, count, points) {
+      var w = rect[2] - rect[0];
+      var h = rect[3] - rect[1];
+      var pageW = pageBox[2] - pageBox[0];
+      var pageH = pageBox[3] - pageBox[1];
+      if (!(pageW > 0 && pageH > 0 && w > 0 && h > 0)) return false;
+      var area = (w * h) / (pageW * pageH);
+      if (w < 48 || h < 36) return false;
+      if (area < 0.025 || area > 0.88) return false;
+      if (w / h > 12 || h / w > 12) return false;
+      if (kind === "image") return true;
+      if (count >= 3) return true;
+      if (points >= 10 && area >= 0.04) return true;
+      return false;
+    }
+
+    function marksOnPage(opList, pageBox) {
+      var OPS = pdfjsLib.OPS || {};
+      var fns = opList.fnArray || [];
+      var args = opList.argsArray || [];
+      var stack = [];
+      var ctm = [1, 0, 0, 1, 0, 0];
+      var marks = [];
+      function add(kind, box, points) {
+        if (!box || !isFinite(box[0])) return;
+        var w = box[2] - box[0];
+        var h = box[3] - box[1];
+        var pageW = pageBox[2] - pageBox[0];
+        var pageH = pageBox[3] - pageBox[1];
+        if (w < 6 || h < 6) return;
+        if (w * h > pageW * pageH * 0.9) return;
+        if (w / h > 16 || h / w > 16) return;
+        marks.push({ kind: kind, rect: box, points: points || 1 });
+      }
+      var imageOps = { paintImageXObject: 1, paintInlineImageXObject: 1, paintImageMaskXObject: 1, paintSolidColorImageMask: 1, paintInlineImageXObjectGroup: 1 };
+      for (var i = 0; i < fns.length; i++) {
+        var fn = fns[i];
+        var arg = args[i];
+        if (OPS.save !== undefined && fn === OPS.save) stack.push(ctm.slice());
+        else if (OPS.restore !== undefined && fn === OPS.restore) ctm = stack.length ? stack.pop() : [1, 0, 0, 1, 0, 0];
+        else if (OPS.transform !== undefined && fn === OPS.transform && arg && arg.length >= 6) ctm = multiplyMatrix(ctm, arg);
+        else if (OPS.constructPath !== undefined && fn === OPS.constructPath) {
+          var bounds = pathBounds(arg);
+          if (bounds) add("draw", transformBox(ctm, bounds), pathPointCount(arg));
+        } else if (OPS.rectangle !== undefined && fn === OPS.rectangle && arg && arg.length >= 4) {
+          add("draw", transformBox(ctm, [arg[0], arg[1], arg[0] + arg[2], arg[1] + arg[3]]), 4);
+        } else {
+          var name = "";
+          Object.keys(imageOps).forEach(function (key) { if (OPS[key] !== undefined && fn === OPS[key]) name = key; });
+          if (name) add("image", transformBox(ctm, [0, 0, 1, 1]), 100);
+        }
+      }
+      return marks;
+    }
+
+    function firstTokenOnPage(tokens, page) {
+      for (var i = 0; i < tokens.length; i++) if (tokens[i].page === page) return i;
+      return 0;
+    }
+
+    function tokenNearBox(tokens, page, rect) {
+      var best = firstTokenOnPage(tokens, page);
+      var bestDist = Infinity;
+      var mid = (rect[1] + rect[3]) / 2;
+      for (var i = 0; i < tokens.length; i++) {
+        if (tokens[i].page !== page || !tokens[i].y) continue;
+        var dist = Math.abs(tokens[i].y - mid);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = i;
+        }
+      }
+      return best;
+    }
+
+    function captionsFromTokens(tokens) {
+      var caps = [];
+      for (var i = 0; i < tokens.length; i++) {
+        var kind = stem(tokens[i].text).toLowerCase();
+        if (!/^(figure|exhibit|chart|graph|image)$/.test(kind)) continue;
+        var number = tokens[i + 1] ? stem(tokens[i + 1].text) : "";
+        if (!/^\d+[a-z]?$/i.test(number)) continue;
+        var title = [];
+        for (var t = i + 2; t < tokens.length && t < i + 12 && tokens[t].page === tokens[i].page; t++) {
+          if (tokens[i].y && tokens[t].y && Math.abs(tokens[t].y - tokens[i].y) > 4) break;
+          title.push(tokens[t].text);
+          if (/[.!?]$/.test(tokens[t].text)) break;
+        }
+        caps.push({
+          page: tokens[i].page,
+          sourceIndex: i,
+          y: tokens[i].y || 0,
+          label: kind.charAt(0).toUpperCase() + kind.slice(1) + " " + number,
+          title: title.join(" ").replace(/\s+/g, " ").trim()
+        });
+      }
+      return caps;
+    }
+
+    function attachCaptions(figures, captions) {
+      var used = {};
+      figures.forEach(function (figure) {
+        var best = -1;
+        var bestDist = 220;
+        for (var i = 0; i < captions.length; i++) {
+          if (used[i] || captions[i].page !== figure.page) continue;
+          var y = captions[i].y || 0;
+          var inside = y >= figure.rect[1] - 36 && y <= figure.rect[3] + 36;
+          var dist = inside ? 0 : Math.min(Math.abs(y - figure.rect[1]), Math.abs(y - figure.rect[3]));
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = i;
+          }
+        }
+        if (best >= 0) {
+          used[best] = true;
+          figure.label = captions[best].label;
+          figure.title = captions[best].title;
+          figure.sourceIndex = captions[best].sourceIndex;
+          figure.named = true;
+        }
+      });
+    }
+
+    function scanPageFigures(pdf, pageNumber) {
+      return pdf.getPage(pageNumber).then(function (page) {
+        var box = page.view.slice();
+        return page.getOperatorList().then(function (opList) {
+          var groups = clusterMarks(marksOnPage(opList, box));
+          var figures = [];
+          groups.forEach(function (group) {
+            if (!usefulGraphic(group.rect, box, group.kind, group.count, group.points)) return;
+            figures.push({
+              page: pageNumber,
+              rect: group.rect,
+              kind: group.kind === "image" ? "image" : "chart",
+              label: (group.kind === "image" ? "Image" : "Chart") + ", page " + pageNumber,
+              title: "",
+              named: false,
+              shown: false,
+              sourceIndex: 0
+            });
+          });
+          return figures;
+        }, function () { return []; });
+      }, function () { return []; });
+    }
+
+    function scanFigures(pdf, tokens, scanId) {
+      var collected = [];
+      function next(pageNumber) {
+        if (scanId !== figureScan) return Promise.resolve();
+        if (pageNumber > pdf.numPages) return Promise.resolve();
+        return scanPageFigures(pdf, pageNumber).then(function (found) {
+          found.forEach(function (figure) { collected.push(figure); });
+          return next(pageNumber + 1);
+        });
+      }
+      next(1).then(function () {
+        if (scanId !== figureScan || !doc.pdf || doc.pdf !== pdf) return;
+        attachCaptions(collected, captionsFromTokens(tokens));
+        collected.forEach(function (figure, index) {
+          if (!figure.named) figure.sourceIndex = tokenNearBox(tokens, figure.page, figure.rect);
+          figure.id = "p" + figure.page + "-" + index;
+        });
+        collected.sort(function (a, b) {
+          if (a.page !== b.page) return a.page - b.page;
+          return a.sourceIndex - b.sourceIndex;
+        });
+        doc.figures = collected;
+        catchUpFigures();
+      });
+    }
+
+    function catchUpFigures() {
+      if (readPreset === "skim" || activeSource !== "document" || currentMode !== "read") return;
+      var figures = doc.figures || [];
+      for (var i = 0; i < figures.length; i++) {
+        if (figures[i].shown) continue;
+        var at = indexForSource(figures[i].sourceIndex || 0);
+        if (reader.index + 1 >= at && reader.index - at < 80) {
+          figures[i].shown = true;
+          pause();
+          openFigure(figures[i]);
+          track("visual_encountered", { visual_category: figures[i].kind, page: figures[i].page, reading_mode: readPreset });
+          track("visual_overlay_opened", { visual_category: figures[i].kind, page: figures[i].page });
+          return;
+        }
+      }
+    }
+
+    function figureAt(playIndex) {
+      var figures = doc.figures || [];
+      if (!figures.length) return null;
+      var unit = unitAt(playIndex);
+      var start = unit ? unit.start : playIndex;
+      var end = unit ? unit.end : playIndex + 1;
+      for (var i = 0; i < figures.length; i++) {
+        if (figures[i].shown) continue;
+        var at = indexForSource(figures[i].sourceIndex || 0);
+        if (at >= start && at < end) return figures[i];
+      }
+      return null;
+    }
+
+    function pageCanvas(pdf, pageNumber, scale) {
+      var key = pageNumber + ":" + scale;
+      if (!pageRenders[key]) {
+        pageRenders[key] = pdf.getPage(pageNumber).then(function (page) {
+          var viewport = page.getViewport({ scale: scale });
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.ceil(viewport.width));
+          canvas.height = Math.max(1, Math.ceil(viewport.height));
+          var ctx = canvas.getContext("2d", { alpha: false });
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          return page.render({ canvasContext: ctx, viewport: viewport }).promise.then(function () {
+            return { canvas: canvas, viewport: viewport };
+          });
+        });
+      }
+      return pageRenders[key];
+    }
+
+    function cropFigure(pack, rect, maxW) {
+      var view = pack.viewport.convertToViewportRectangle(rect);
+      var x = Math.max(0, Math.floor(Math.min(view[0], view[2])) - 6);
+      var y = Math.max(0, Math.floor(Math.min(view[1], view[3])) - 6);
+      var w = Math.min(pack.canvas.width - x, Math.ceil(Math.abs(view[2] - view[0])) + 12);
+      var h = Math.min(pack.canvas.height - y, Math.ceil(Math.abs(view[3] - view[1])) + 12);
+      if (w < 2 || h < 2) return "";
+      var out = document.createElement("canvas");
+      var ratio = Math.min(1, maxW / w);
+      out.width = Math.max(1, Math.round(w * ratio));
+      out.height = Math.max(1, Math.round(h * ratio));
+      out.getContext("2d").drawImage(pack.canvas, x, y, w, h, 0, 0, out.width, out.height);
+      return out.toDataURL("image/jpeg", 0.86);
+    }
+
+    function paintFigure(figure) {
+      var image = document.querySelector("#figure-image");
+      var caption = document.querySelector("#figure-caption");
+      var kicker = document.querySelector("#figure-kicker");
+      if (!image || !figure || !doc.pdf) return;
+      if (kicker) kicker.textContent = figure.kind === "chart" ? "Chart" : "Image";
+      if (caption) {
+        var line = figure.label;
+        if (figure.title) line += " — " + figure.title;
+        if (line.toLowerCase().indexOf("page " + figure.page) === -1) line += " · page " + figure.page;
+        caption.textContent = line;
+      }
+      image.alt = figure.label;
+      image.classList.toggle("zoomed", figureZoomed);
+      var scale = figureZoomed ? 2 : 1.35;
+      pageCanvas(doc.pdf, figure.page, scale).then(function (pack) {
+        if (activeFigure !== figure) return;
+        image.src = figureFullPage ? pack.canvas.toDataURL("image/jpeg", 0.86) : cropFigure(pack, figure.rect, figureZoomed ? 1400 : 960);
+      }, function () {
+        if (caption) caption.textContent = figure.label + " could not be drawn.";
+      });
+      var list = doc.figures || [];
+      var prev = document.querySelector("#figure-prev");
+      var next = document.querySelector("#figure-next");
+      if (prev) prev.hidden = list.length < 2;
+      if (next) next.hidden = list.length < 2;
+      var pageBtn = document.querySelector("#figure-page");
+      if (pageBtn) pageBtn.textContent = figureFullPage ? "Figure only" : "Full page";
+    }
+
+    function openFigure(figure) {
+      var overlay = document.querySelector("#figure-overlay");
+      if (!overlay || !figure) return;
+      activeFigure = figure;
+      figure.shown = true;
+      overlay.hidden = false;
+      paintFigure(figure);
+    }
+
+    function closeFigure(resume) {
+      var overlay = document.querySelector("#figure-overlay");
+      if (overlay) overlay.hidden = true;
+      activeFigure = null;
+      figureZoomed = false;
+      figureFullPage = false;
+      if (resume) play();
+    }
+
+    function stepFigure(direction) {
+      var list = doc.figures || [];
+      if (!list.length || !activeFigure) return;
+      var index = 0;
+      for (var i = 0; i < list.length; i++) if (list[i].id === activeFigure.id) index = i;
+      var next = list[(index + direction + list.length) % list.length];
+      next.shown = true;
+      openFigure(next);
+      reader.index = indexForSource(next.sourceIndex || 0);
+      renderReader();
+    }
+
+    function holdForFigure() {
+      if (readPreset === "skim" || activeSource !== "document" || !reader.playing) return false;
+      var figure = figureAt(reader.index);
+      if (!figure) return false;
+      figure.shown = true;
+      pause();
+      openFigure(figure);
+      track("visual_encountered", { visual_category: figure.kind, page: figure.page, reading_mode: readPreset });
+      track("visual_overlay_opened", { visual_category: figure.kind, page: figure.page });
+      return true;
     }
 
     function scheduleAdvance() {
       stopTimer();
+      ensureUnits();
+      var wait = delayForUnit(unitAt(reader.index), Number(speedInput.value));
       reader.timer = setTimeout(function () {
         reader.timer = null;
         if (!reader.playing) return;
-        if (reader.index >= reader.tokens.length - 1) {
+        ensureUnits();
+        var live = unitAt(reader.index);
+        var next = live ? live.end : reader.index + 1;
+        if (!reader.tokens.length || next >= reader.tokens.length) {
           reader.playing = false;
           refreshControls();
+          renderPauseContext();
           setStatus(activeSource === "summary" ? "End of the summary." : "End of the document.");
           track("reading_completed", {
             wpm: Number(speedInput.value),
             word_count: reader.tokens.length,
             source: activeSource,
-            mode: "speed_read"
+            mode: "speed_read",
+            reading_mode: readPreset,
+            pace: paceMode
           });
           return;
         }
-        reader.index += 1;
+        reader.index = next;
         renderReader();
+        if (holdForFigure()) return;
         scheduleAdvance();
-      }, delayFor(reader.tokens[reader.index]));
+      }, wait);
     }
 
     function play() {
@@ -1457,13 +2475,24 @@
         renderReader();
       }
       reader.playing = true;
+      pauseExpanded = false;
       refreshControls();
+      renderPauseContext();
       setStatus("Playing at " + speedInput.value + " words per minute.");
       track("reading_started", {
         wpm: Number(speedInput.value),
         word_count: reader.tokens.length,
         source: activeSource,
-        mode: "speed_read"
+        mode: "speed_read",
+        reading_mode: readPreset,
+        pace: paceMode
+      });
+      track("reading_session_started", {
+        wpm: Number(speedInput.value),
+        word_count: reader.tokens.length,
+        source: activeSource,
+        reading_mode: readPreset,
+        pace: paceMode
       });
       scheduleAdvance();
     }
@@ -1473,6 +2502,7 @@
       reader.playing = false;
       stopTimer();
       refreshControls();
+      renderPauseContext();
       if (wasPlaying) {
         setStatus("Paused.");
         track("reading_paused", {
@@ -1500,8 +2530,11 @@
     function showRead(source) {
       pause();
       activeSource = source === "summary" ? "summary" : "document";
-      reader.tokens = activeSource === "summary" ? summaryTokens : doc.tokens;
-      reader.index = places[activeSource] || 0;
+      reader.tokens = activeSource === "summary" ? summaryTokens : filteredTokens();
+      unitsFor = null;
+      ensureUnits();
+      if (activeSource === "document") reader.index = indexForSource(places.document || 0);
+      else reader.index = places.summary || 0;
       showView("read");
       renderReader();
       setStatus(activeSource === "summary" ? "Ready to read the summary." : "Ready.");
@@ -1562,6 +2595,7 @@
         var tokens = [];
         function readPage() {
           if (pageNumber > pdf.numPages) {
+            annotateDocument(tokens);
             return { tokens: tokens, pageCount: pdf.numPages };
           }
           var currentPage = pageNumber;
@@ -1583,7 +2617,12 @@
                     pendingHyphen = false;
                   } else {
                     pendingHyphen = false;
-                    tokens.push({ text: part, page: currentPage });
+                    tokens.push({
+                      text: part,
+                      page: currentPage,
+                      y: item.transform ? item.transform[5] : 0,
+                      h: item.height || 0
+                    });
                   }
                   if (endsLine && /[A-Za-z]-$/.test(tokens[tokens.length - 1].text)) {
                     pendingHyphen = true;
@@ -1595,7 +2634,10 @@
             });
           });
         }
-        return readPage();
+        return readPage().then(function (extracted) {
+          extracted.pdf = pdf;
+          return extracted;
+        });
       });
     }
 
@@ -1626,7 +2668,15 @@
       }
       var resume = currentMode;
       pause();
-      doc = { tokens: [], pageCount: 0 };
+      figureScan += 1;
+      pageRenders = {};
+      if (doc.pdf && doc.pdf.destroy) {
+        try { doc.pdf.destroy(); } catch (err) {}
+      }
+      var openOverlay = document.querySelector("#figure-overlay");
+      if (openOverlay) openOverlay.hidden = true;
+      activeFigure = null;
+      doc = { tokens: [], pageCount: 0, figures: [] };
       places = { document: 0, summary: 0 };
       resetDerived();
       setHomeStatus("Reading the PDF…");
@@ -1642,6 +2692,9 @@
           return;
         }
         doc = extracted;
+        doc.figures = [];
+        var scanId = figureScan;
+        if (doc.pdf) scanFigures(doc.pdf, doc.tokens, scanId);
         dropzone.classList.add("ready");
         dropTitle.textContent = "PDF ready";
         var savedIndex = readSavedPlace(documentFingerprint(extracted.tokens));
@@ -1976,7 +3029,45 @@
 
     playBtn.addEventListener("click", play);
     pauseBtn.addEventListener("click", pause);
-    rewindBtn.addEventListener("click", function () { moveBy(-10); });
+    rewindBtn.addEventListener("click", previousSentence);
+    rewindWords.addEventListener("click", function () { moveBy(-10); });
+    var presetButtons = document.querySelectorAll(".presets button");
+    for (var presetIndex = 0; presetIndex < presetButtons.length; presetIndex++) {
+      presetButtons[presetIndex].addEventListener("click", function () {
+        applyPreset(this.getAttribute("data-preset"));
+      });
+    }
+    paceSelect.addEventListener("change", function () {
+      paceMode = paceSelect.value;
+      if (reader.playing) scheduleAdvance();
+      track("adaptive_pacing_enabled", { enabled: paceMode === "adaptive", wpm: Number(speedInput.value) });
+    });
+    cleanSelect.addEventListener("change", function () {
+      cleanLevel = cleanSelect.value;
+      track("document_filter_selected", { filter: cleanLevel });
+      rebuildPlay();
+    });
+    pauseMore.addEventListener("click", function () {
+      pauseExpanded = !pauseExpanded;
+      renderPauseContext();
+      if (pauseExpanded) track("context_expanded", { source: activeSource, reading_mode: readPreset });
+    });
+    contextEl.addEventListener("click", function (event) {
+      var node = event.target.closest ? event.target.closest("[data-i]") : null;
+      if (!node) return;
+      reader.index = Number(node.getAttribute("data-i"));
+      renderReader();
+      if (reader.playing) scheduleAdvance();
+      else setStatus("Paused.");
+    });
+    dummyBody.addEventListener("click", function (event) {
+      var node = event.target.closest ? event.target.closest("[data-sheet]") : null;
+      if (!node || activeSource !== "document") return;
+      reader.index = indexForSource(Number(node.getAttribute("data-sheet")));
+      renderReader();
+      if (reader.playing) scheduleAdvance();
+      else setStatus("Paused.");
+    });
     document.querySelector("#quiz-from-read").addEventListener("click", openQuiz);
     document.querySelector("#quiz-from-summary").addEventListener("click", openQuiz);
     document.querySelector("#quiz-from-podcast").addEventListener("click", openQuiz);
@@ -2075,6 +3166,14 @@
     });
 
     document.addEventListener("keydown", function (event) {
+      var overlay = document.querySelector("#figure-overlay");
+      if (overlay && !overlay.hidden) {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closeFigure(false);
+        }
+        return;
+      }
       if (currentMode !== "read") return;
       var tag = event.target && event.target.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
@@ -2084,10 +3183,12 @@
         else play();
       } else if (event.key === "ArrowLeft") {
         event.preventDefault();
-        moveBy(-10);
+        if (event.shiftKey) moveBy(-10);
+        else previousSentence();
       } else if (event.key === "ArrowRight") {
         event.preventDefault();
-        moveBy(10);
+        if (event.shiftKey) moveBy(10);
+        else nextSentence();
       }
     });
 
@@ -2121,6 +3222,25 @@
       localStorage.setItem("flashread-replay", "off");
       window.flashreadReplaySync();
     });
+
+    document.querySelector("#figure-resume").addEventListener("click", function () {
+      track("visual_reading_resumed", { reading_mode: readPreset, page: activeFigure ? activeFigure.page : 0 });
+      closeFigure(true);
+    });
+    document.querySelector("#figure-skip").addEventListener("click", function () {
+      track("visual_skipped", { reading_mode: readPreset, page: activeFigure ? activeFigure.page : 0, visual_category: activeFigure ? activeFigure.kind : "" });
+      closeFigure(true);
+    });
+    document.querySelector("#figure-zoom").addEventListener("click", function () {
+      figureZoomed = !figureZoomed;
+      if (activeFigure) paintFigure(activeFigure);
+    });
+    document.querySelector("#figure-page").addEventListener("click", function () {
+      figureFullPage = !figureFullPage;
+      if (activeFigure) paintFigure(activeFigure);
+    });
+    document.querySelector("#figure-prev").addEventListener("click", function () { stepFigure(-1); });
+    document.querySelector("#figure-next").addEventListener("click", function () { stepFigure(1); });
 
     refreshControls();
     window.flashreadReplaySync();
