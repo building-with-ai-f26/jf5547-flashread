@@ -176,24 +176,26 @@
 
     body.on-home .lede { color: rgba(248, 245, 240, 0.88); }
     .home-notes {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px 28px;
-      margin: 18px auto 0;
-      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin: 26px auto 0;
+      width: min(640px, 100%);
       text-align: left;
     }
     .home-notes h2 {
       margin: 0;
-      font-size: 14px;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       font-weight: 650;
       color: #fff;
     }
     .home-notes p {
-      margin: 3px 0 0;
-      font-size: 14px;
-      line-height: 1.4;
-      color: rgba(248, 245, 240, 0.78);
+      margin: 6px 0 0;
+      font-size: 17px;
+      line-height: 1.45;
+      color: rgba(248, 245, 240, 0.9);
     }
 
     body.on-home .fine { display: none; }
@@ -770,7 +772,7 @@
       .figure-sheet { max-height: calc(100vh - 20px); }
       .figure-sheet img { max-height: 68vh; }
       .figure-sheet .row { flex-direction: column; align-items: stretch; }
-      .home-notes, .tool .choices { grid-template-columns: 1fr; }
+      .tool .choices { grid-template-columns: 1fr; }
       .tool { padding: 20px 14px 16px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -1032,28 +1034,22 @@
     <section id="view-home" class="home">
       <div id="intro" class="intro">
         <h1>Read faster. Think for yourself.</h1>
-        <p class="lede">Intelligent reading that adapts to you and your content.</p>
-        <p class="plain">FlashRead is a speed reader for a long document. It moves through ordinary sentences, slows down when the language gets harder, and stops on a chart so you can look at the real figure.</p>
         <div class="home-notes">
           <section>
-            <h2>What is FlashRead?</h2>
-            <p>Adaptive speed reading that adjusts to different types of information.</p>
+            <h2>What this is</h2>
+            <p>FlashRead is a speed reader for a long assignment, such as a case or a policy memo. You move through the document one piece at a time instead of staring at a full page.</p>
           </section>
           <section>
             <h2>Why I built it</h2>
-            <p>I love reading, but I'm slow. I want to synthesize information myself.</p>
+            <p>I love reading, but I'm slow. I still want to understand the material myself. I don't want a chatbot to tell me what to think.</p>
+          </section>
+          <section>
+            <h2>What it does</h2>
+            <p>You set a speed. Ordinary sentences go by quickly. Harder words, numbers, and dense sentences get more time. Repeated headers and page numbers are skipped. When a chart or table appears, reading pauses and shows the real figure, with the labels and numbers printed on the page.</p>
           </section>
           <section>
             <h2>The benefit</h2>
-            <p>Less time reading. More time thinking.</p>
-          </section>
-          <section>
-            <h2>Who it's for</h2>
-            <p>Students, professionals and curious minds who want to read more.</p>
-          </section>
-          <section>
-            <h2>How it's different</h2>
-            <p>Intelligent pacing, contextual reading and guided visual explanations.</p>
+            <p>You get through the reading in less time, and you keep that time for deciding what you think.</p>
           </section>
         </div>
         <button id="intro-go" type="button">Click to Begin</button>
