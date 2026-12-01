@@ -366,11 +366,22 @@
       font-size: 16px;
       line-height: 1.45;
     }
+    .try-banner {
+      margin: 22px 0 0;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 252, 247, 0.14);
+      color: #f8f5f0;
+      font-size: 16px;
+      font-weight: 650;
+      text-align: center;
+    }
     .preloads {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-top: 22px;
+      margin-top: 12px;
     }
     .preloads button {
       display: flex;
@@ -1061,17 +1072,7 @@
       <div id="home-main" class="tool" hidden>
       <p class="tool-kicker">FlashRead</p>
       <h2 class="tool-title">Start a reading</h2>
-      <p class="tool-line">Open a ready-made reading, or drop your own PDF, slides, or Word file.</p>
-      <div class="preloads">
-        <button id="use-sample" type="button">
-          <strong>Text-heavy reading</strong>
-          <span>A policy memo, mostly prose.</span>
-        </button>
-        <button id="use-figures" type="button">
-          <strong>Charts and figures</strong>
-          <span>A case study with graphs and tables.</span>
-        </button>
-      </div>
+      <p class="tool-line">Drop a PDF, slides, or a Word file, then choose how to go through it.</p>
       <div id="dropzone" class="dropzone" tabindex="0">
         <div class="search-copy">
           <h2 id="drop-title">Drop a PDF, slides, or document</h2>
@@ -1095,6 +1096,17 @@
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5a5 5 0 0 1 5 5v6a5 5 0 0 1-10 0v-6a5 5 0 0 1 5-5z"/><path d="M8 15a8 8 0 0 0 16 0M16 23v4M12 27h8"/></svg>
           <strong>Turn it into a podcast</strong>
           <span>A short narration of the document.</span>
+        </button>
+      </div>
+      <p class="try-banner">No PDF? pick from one of these two to try it</p>
+      <div class="preloads">
+        <button id="use-sample" type="button">
+          <strong>Text-heavy reading</strong>
+          <span>A policy memo, mostly prose.</span>
+        </button>
+        <button id="use-figures" type="button">
+          <strong>Charts and figures</strong>
+          <span>A case study with graphs and tables.</span>
         </button>
       </div>
       </div>
