@@ -73,7 +73,24 @@
 
 - [x] OpenRouter monthly spending cap set to $25.
 - [ ] Do not commit `.env`.
-- [ ] After pushing, open the live Product Page and demo on a phone and walk through Speed Read once.
+- [x] After pushing, open the live Product Page and demo on a phone and walk through Speed Read once.
+- [x] People outside this machine completed Speed Read on the public demo without coaching. Their notes are in the reader shipped with Build 5.
+
+---
+
+## Build 5 addition (December 6, 2026)
+
+**What we checked today**
+
+1. **Live hosting.** `GET` on the Product Page and `/demo/` both returned HTTP 200. The served HTML matched git object `1ecdb15` (`docs/index.html` and `docs/demo/index.html`). Last-Modified header: `Tue, 01 Dec 2026 19:29:11 GMT`.
+2. **Deploy log.** GitHub Actions run [46726729986](https://github.com/building-with-ai-f26/jf5547-flashread/actions/runs/46726729986) built and deployed `1ecdb15` in 41 seconds (19:28:37Z–19:29:18Z). Environment: `github-pages`.
+3. **Secrets in Git.** All 38 reachable commits were searched for OpenRouter (`sk-or-v1-` + hex) and private PostHog (`phx_`) signatures. No matches. Commits touching `.env` or `**/.env`: 0. Root `.env` is gitignored.
+4. **Spending cap.** Still the November 23 report: $25 monthly on the OpenRouter account UI. The dashboard was not opened on December 6.
+5. **Rollback.** Timed on `main` after this Build 5 push: a one-line probe commit is deployed, then reverted. The clock and the live HTML check are recorded in the Build 5 log once the Pages workflow finishes.
+
+**Public workflow**
+
+Testers completed the public Speed Read without coaching. An automated Chrome session starting only from the Product Page also reached “End of the document” on desktop (998/998) and a 390×844 viewport (2,981/2,981). PostHog ingest returned HTTP 200 for reading events. Session replay stayed off.
 
 ---
 

@@ -5,7 +5,7 @@
 - **Builder:** John Fennell (`@jf5547`)
 - **Pod:** Pod 4
 - **Product Page & Living PRD:** https://building-with-ai-f26.github.io/jf5547-flashread/ (live once GitHub Pages is deployed from `main` → `/docs`)
-- **App:** speed reading is public at https://building-with-ai-f26.github.io/jf5547-flashread/demo/ . Summary, quiz, and podcast run locally through `app/serve.ps1`. A hosted AI service is still a Build 5 item.
+- **App:** speed reading is public at https://building-with-ai-f26.github.io/jf5547-flashread/demo/ . Summary, quiz, and podcast run locally through `app/serve.ps1`. Build 5 kept that split: GitHub Pages for the Product Page and Speed Read; no hosted OpenRouter backend.
 
 ## What FlashRead does
 

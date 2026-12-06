@@ -728,11 +728,50 @@
     }
     #view-read .wordline.heading-unit .orp { color: #f7f2ea; }
 
-    .presets { display: flex; justify-content: center; gap: 8px; margin: 0 0 14px; }
-    .presets button[aria-pressed="true"] {
+    .presets {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin: 0 0 14px;
+      align-items: stretch;
+    }
+    .presets button {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      text-align: left;
+      white-space: normal;
+      line-height: 1.35;
+    }
+    .presets strong { font-size: 16px; }
+    .presets span {
+      font-size: 13px;
+      font-weight: 450;
+      color: rgba(244, 239, 230, 0.78);
+    }
+    #view-read .presets button[aria-pressed="true"] {
       background: #f4efe6;
       color: #141210;
       border-color: #f4efe6;
+    }
+    #view-read .presets button[aria-pressed="true"] span { color: rgba(20, 18, 16, 0.72); }
+    #view-read.awaiting .presets { margin-bottom: 8px; }
+    #view-read.awaiting .presets button {
+      border-color: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 252, 247, 0.16);
+    }
+    #view-read.awaiting .presets button[aria-pressed="true"] {
+      background: #f4efe6;
+      color: #141210;
+    }
+    .start-prompt {
+      margin: 0 0 14px;
+      text-align: center;
+      color: rgba(248, 245, 240, 0.92);
+      font-size: 16px;
     }
     .read-settings {
       margin-top: 14px;
@@ -787,14 +826,27 @@
       pointer-events: none;
     }
     .figure-cursor {
-      width: 18px;
-      height: 18px;
-      margin: -9px 0 0 -9px;
+      width: 22px;
+      height: 22px;
+      margin: -11px 0 0 -11px;
       border-radius: 50%;
-      border: 2px solid rgba(29, 107, 87, 0.95);
-      background: rgba(29, 107, 87, 0.2);
-      box-shadow: 0 0 0 7px rgba(29, 107, 87, 0.14);
-      transition: left 0.7s ease, top 0.7s ease;
+      border: 3px solid #ff5a45;
+      background: rgba(255, 90, 69, 0.45);
+      box-shadow: 0 0 0 0 rgba(255, 90, 69, 0.45);
+      transition: left 0.45s ease, top 0.45s ease;
+      animation: figure-pulse 1s ease-in-out infinite;
+    }
+    @keyframes figure-pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 90, 69, 0.55); }
+      50% { transform: scale(1.45); box-shadow: 0 0 0 12px rgba(255, 90, 69, 0); }
+    }
+    .figure-left {
+      margin: 0 0 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(29, 107, 87, 0.12);
+      font-size: 15px;
+      line-height: 1.4;
     }
     .figure-region {
       border: 2px solid rgba(29, 107, 87, 0.55);
@@ -816,7 +868,7 @@
       .tool { padding: 20px 14px 16px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .figure-cursor { transition: none; }
+      .figure-cursor { transition: none; animation: none; }
     }
     #stat-section {
       max-width: 28ch;
@@ -1012,6 +1064,7 @@
       .choices { gap: 8px; margin-top: 14px; }
       .lede { font-size: 16px; margin-top: 10px; }
       .home-notes { grid-template-columns: 1fr; gap: 16px; }
+      .presets { grid-template-columns: 1fr; }
       .dropzone { margin-top: 16px; padding-left: 16px; }
       .shell { padding-top: 18px; padding-bottom: 150px; }
       .replay-bar {
@@ -1167,10 +1220,20 @@
         <div class="panel">
         <p id="reader-kicker" class="kicker">Reading the document</p>
         <div class="presets" role="group" aria-label="Reading mode">
-          <button id="preset-skim" class="quiet" type="button" data-preset="skim">Skim</button>
-          <button id="preset-read" class="quiet" type="button" data-preset="read" aria-pressed="true">Read</button>
-          <button id="preset-learn" class="quiet" type="button" data-preset="learn">Learn</button>
+          <button id="preset-skim" class="quiet" type="button" data-preset="skim">
+            <strong>Skim</strong>
+            <span>Faster. A chart shows once, then the words continue.</span>
+          </button>
+          <button id="preset-read" class="quiet" type="button" data-preset="read" aria-pressed="true">
+            <strong>Read</strong>
+            <span>A steady pace. A chart pauses until you resume.</span>
+          </button>
+          <button id="preset-learn" class="quiet" type="button" data-preset="learn">
+            <strong>Learn</strong>
+            <span>Slower, and sentences wait longer. A chart stays until you resume.</span>
+          </button>
         </div>
+        <p id="start-prompt" class="start-prompt" hidden>Pick one to start.</p>
         <div class="stage" aria-hidden="false">
           <p id="word" class="wordline ph-mask">
             <span id="word-pre" class="pre"></span><span id="word-orp" class="orp"></span><span id="word-post" class="post"></span>
@@ -1309,6 +1372,7 @@
     <div id="figure-overlay" class="figure-overlay" hidden>
       <div class="figure-sheet" role="dialog" aria-modal="true" aria-labelledby="figure-caption">
         <p id="figure-kicker" class="kicker">Figure</p>
+        <p id="figure-left" class="figure-left ph-mask"></p>
         <div class="figure-stage">
           <img id="figure-image" alt="" />
           <table id="figure-table" class="ph-mask" hidden></table>
@@ -2165,6 +2229,10 @@
       return h;
     }
 
+    function furnitureKey(norm) {
+      return String(norm || "").replace(/\d+/g, "#").replace(/[^a-z#\s]/g, " ").replace(/\s+/g, " ").trim();
+    }
+
     function annotateDocument(tokens) {
       var lines = [];
       var current = null;
@@ -2180,6 +2248,7 @@
         current.tokens.push(token);
       }
       var counts = {};
+      var furnitureCounts = {};
       var loneBuckets = {};
       for (var n = 0; n < lines.length; n++) {
         var line = lines[n];
@@ -2188,6 +2257,11 @@
         if (line.norm.length >= 2) {
           if (!counts[line.norm]) counts[line.norm] = {};
           counts[line.norm][line.page] = true;
+        }
+        var furniture = furnitureKey(line.norm);
+        if (furniture.length >= 2 && line.tokens.length <= 14) {
+          if (!furnitureCounts[furniture]) furnitureCounts[furniture] = {};
+          furnitureCounts[furniture][line.page] = true;
         }
         if (/^\d{1,4}$/.test(line.norm)) {
           var bucket = String(Math.round((line.y || 0) / 12));
@@ -2199,17 +2273,46 @@
       heights.sort(function (a, b) { return a - b; });
       var median = heights.length ? heights[Math.floor(heights.length / 2)] : 10;
       var inBiblio = false;
+      var inSources = false;
+      var cover = true;
+      var prevLegend = false;
       for (var L = 0; L < lines.length; L++) {
         var row = lines[L];
         var pages = counts[row.norm] ? Object.keys(counts[row.norm]).length : 0;
+        var furniture = furnitureKey(row.norm);
+        var furniturePages = furnitureCounts[furniture] ? Object.keys(furnitureCounts[furniture]).length : 0;
         var repeated = pages >= 3 && row.norm.length <= 160;
-        var pageLabel = /^(page\s+)?\d{1,4}(\s+of\s+\d{1,4})?$/.test(row.norm) || /^page\s+\d{1,4}$/.test(row.norm) || /^-+\s*\d+\s+of\s+\d+\s*-+$/.test(row.norm);
+        var pageH = row.tokens[0] && row.tokens[0].pageH ? row.tokens[0].pageH : 0;
+        var y = row.y || 0;
+        var inMargin = pageH > 0 && (y < 58 || y > pageH - 58);
+        var pageLabel = /^(page\s+)?\d{1,4}(\s+of\s+\d{1,4})?$/.test(row.norm) || /^page\s+\d{1,4}$/.test(row.norm) || /^[-–—.\s]*\d{1,4}\s+of\s+\d{1,4}[-–—.\s]*$/.test(row.norm);
+        var marginNumber = inMargin && /^[-–—.\s]*\d{1,4}[-–—.\s]*$/.test(row.norm);
         var loneNumber = /^\d{1,4}$/.test(row.norm) && loneBuckets[String(Math.round((row.y || 0) / 12))] >= 3;
-        var copyright = /©|all rights reserved/.test(row.norm) || /^confidential$/.test(row.norm) || /copyright\s+(©|\d{4})/.test(row.norm);
+        var copyright = /©|all rights reserved/.test(row.norm) || /^(confidential|draft|do not (copy|distribute))$/.test(row.norm) || /copyright\s+(©|\d{4})/.test(row.norm);
         var dateOnly = /^(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\.?\s+(\d{1,2},?\s+)?\d{4}$/.test(row.norm);
         var financeLine = /\b(ebitda|revenue|forecast|fiscal|eps|margin|growth|due|quarter|10-q|10-k|fy\d|h1|h2)\b/.test(row.norm);
-        row.adminDate = dateOnly && !financeLine && (L < 14 || repeated);
-        row.chrome = repeated || pageLabel || loneNumber || copyright || row.adminDate;
+        var running = furniturePages >= 2 && row.tokens.length <= 14 && furniture.length >= 2 && (inMargin || furniturePages >= 3);
+        var legend = /\(\s*r\s*\)\s*=/.test(row.norm) || /^\(?\s*(r|e|reported)\s*\)?$/.test(row.norm);
+        var legendFollow = prevLegend && row.tokens.length <= 18 && !/^\d+\s*[.)]/.test(row.norm);
+        var captionLine = /^(figure|exhibit|chart|table|image)\s+\d+\b/.test(row.norm) && row.tokens.length <= 18;
+        row.adminDate = dateOnly && !financeLine && (L < 14 || repeated || inMargin);
+        if (row.page !== 1) cover = false;
+        var coverLine = false;
+        if (cover) {
+          if (row.tokens.length > 10 || /^\d+\s*[.)]/.test(row.norm)) cover = false;
+          else if ((row.tokens.length <= 6 && !/\d/.test(row.norm) && !/[:;]/.test(row.text)) || /^prof\b/.test(row.norm) || dateOnly) coverLine = true;
+          else cover = false;
+        }
+        var sourceHeading = /^(sources|notes|endnotes|footnotes)$/.test(row.norm);
+        if (sourceHeading) {
+          inSources = true;
+          row.chrome = true;
+        } else if (inSources) {
+          if (row.tokens.length > 22 && !/^\d+[.]\s/.test(row.text)) inSources = false;
+          else row.chrome = true;
+        }
+        row.chrome = !!(row.chrome || repeated || pageLabel || marginNumber || loneNumber || copyright || row.adminDate || running || legend || legendFollow || captionLine || coverLine);
+        prevLegend = !!(legend || legendFollow);
         row.url = /^https?:\/\/\S+$/.test(row.norm) || /^www\.\S+$/.test(row.norm);
         row.citation = /^\(?\s*[a-z]+,\s*\d{4}[a-z]?\s*\)?[.]?$/.test(row.norm) || /^\[\d+\]$/.test(row.norm);
         var refHeading = /^(references|bibliography|works cited)$/.test(row.norm);
@@ -2308,6 +2411,10 @@
     }
 
     function applyPreset(name) {
+      if (!doc.tokens.length) {
+        setHomeStatus("Add a document first, then pick Skim, Read, or Learn.");
+        return;
+      }
       readPreset = name;
       cleanLevel = name === "skim" ? "essential" : "clean";
       paceMode = "adaptive";
@@ -2316,8 +2423,24 @@
       if (cleanSelect) cleanSelect.value = cleanLevel;
       if (visualSelect) visualSelect.value = visualMode;
       paintPresets();
-      rebuildPlay();
+      var onReader = currentMode === "read" && activeSource === "document";
+      if (!onReader) showRead("document");
+      else rebuildPlay();
+      if (reader.playing) setStatus(readingStatus());
+      else play();
+      if (activeFigure) startVisualSequence();
       track("reading_mode_selected", { reading_mode: name, wpm: Number(speedInput.value), visual_mode: visualMode });
+    }
+
+    function readingStatus() {
+      var modeWord = readPreset === "skim" ? "Skimming" : (readPreset === "learn" ? "Learning" : "Reading");
+      return modeWord + " at " + speedInput.value + " words per minute.";
+    }
+
+    function showStartPrompt(on) {
+      var prompt = document.querySelector("#start-prompt");
+      if (prompt) prompt.hidden = !on;
+      if (viewRead) viewRead.classList.toggle("awaiting", !!on);
     }
 
     function multiplyMatrix(m, n) {
@@ -2348,8 +2471,12 @@
     function pathBounds(arg) {
       if (!arg) return null;
       var minMax = arg[2];
-      if (minMax && minMax.length >= 4 && isFinite(minMax[0]) && isFinite(minMax[2]) && minMax[2] !== minMax[0] && minMax[3] !== minMax[1]) {
-        return [Math.min(minMax[0], minMax[2]), Math.min(minMax[1], minMax[3]), Math.max(minMax[0], minMax[2]), Math.max(minMax[1], minMax[3])];
+      if (minMax && minMax.length >= 4 && isFinite(minMax[0]) && isFinite(minMax[1]) && isFinite(minMax[2]) && isFinite(minMax[3])) {
+        var minX = Math.min(minMax[0], minMax[1]);
+        var maxX = Math.max(minMax[0], minMax[1]);
+        var minY = Math.min(minMax[2], minMax[3]);
+        var maxY = Math.max(minMax[2], minMax[3]);
+        if (maxX > minX && maxY > minY) return [minX, minY, maxX, maxY];
       }
       var coords = arg[1];
       if (!coords || !coords.length) return null;
@@ -2590,9 +2717,26 @@
           return a.sourceIndex - b.sourceIndex;
         });
         doc.figures = collected;
+        hideFigureWords(tokens, collected);
+        if (activeSource === "document") rebuildPlay();
         trackClassification();
         catchUpFigures();
       });
+    }
+
+    function hideFigureWords(tokens, figures) {
+      if (!figures || !figures.length) return;
+      for (var i = 0; i < tokens.length; i++) {
+        var token = tokens[i];
+        for (var f = 0; f < figures.length; f++) {
+          var rect = figures[f].rect;
+          if (!rect || figures[f].page !== token.page) continue;
+          if (token.x >= rect[0] - 6 && token.x <= rect[2] + 6 && token.y >= rect[1] - 8 && token.y <= rect[3] + 10) {
+            token.chrome = true;
+            break;
+          }
+        }
+      }
     }
 
     function rowValue(lineTokens) {
@@ -2631,10 +2775,15 @@
       if (MONTHS[label[0].toLowerCase().replace(/\./g, "")]) return null;
       var text = label.join(" ") + ": " + value;
       if (/\b(buy|sell|recommend)\b/i.test(text) && !/%|[$€£]|\d/.test(value)) return null;
+      var spot = lineTokens[0];
+      for (var v = lineTokens.length - 1; v >= 0; v--) {
+        var raw = String(lineTokens[v].text || "");
+        if (raw === value || raw + "%" === value || /^[$€£]/.test(raw) || /%$/.test(raw)) { spot = lineTokens[v]; break; }
+      }
       var at = null;
-      if (rect && lineTokens[0].x !== undefined && rect[2] > rect[0] && rect[3] > rect[1]) {
-        var x = (lineTokens[0].x - rect[0]) / (rect[2] - rect[0]);
-        var y = 1 - ((lineTokens[0].y - rect[1]) / (rect[3] - rect[1]));
+      if (rect && spot && spot.x !== undefined && rect[2] > rect[0] && rect[3] > rect[1]) {
+        var x = (spot.x - rect[0]) / (rect[2] - rect[0]);
+        var y = 1 - ((spot.y - rect[1]) / (rect[3] - rect[1]));
         if (x >= -0.02 && x <= 1.02 && y >= -0.02 && y <= 1.02) at = { x: Math.max(0, Math.min(1, x)), y: Math.max(0, Math.min(1, y)) };
       }
       return { text: text, at: at, takeaway: true };
@@ -2667,7 +2816,7 @@
       var seen = {};
       linesAround(tokens, figure).forEach(function (line) {
         var obs = observationFromLine(line, figure.rect);
-        if (!obs || seen[obs.text]) return;
+        if (!obs || !obs.at || seen[obs.text]) return;
         seen[obs.text] = true;
         found.push(obs);
       });
@@ -2920,10 +3069,20 @@
       if (hold) hold.textContent = "Pause";
       if (visualMode === "quick") {
         showTakeaways(activeFigure);
+        figureObsTimer = setTimeout(function () {
+          if (!activeFigure || figureHolding || visualMode !== "quick") return;
+          closeFigure(true, "resume");
+        }, Math.min(1800, visualDwell(activeFigure)));
         return;
       }
-      showObservation(0);
+      showObservation(firstMarkedObservation());
       if (visualMode === "guided") scheduleObs();
+    }
+
+    function firstMarkedObservation() {
+      var notes = activeFigure && activeFigure.observations || [];
+      for (var i = 0; i < notes.length; i++) if (notes[i].at) return i;
+      return 0;
     }
 
     function paintFigure(figure) {
@@ -2976,10 +3135,18 @@
       if (pageBtn) pageBtn.textContent = figureFullPage ? "Guided view" : "View original";
     }
 
+    function leftOffLine() {
+      if (!reader.tokens.length) return "";
+      var sentence = textBetween(sentenceBounds(reader.index));
+      return sentence ? "Left off at: " + sentence : "";
+    }
+
     function openFigure(figure) {
       var overlay = document.querySelector("#figure-overlay");
       if (!overlay || !figure) return;
       activeFigure = figure;
+      var left = document.querySelector("#figure-left");
+      if (left) left.textContent = leftOffLine();
       figure.shown = true;
       overlay.hidden = false;
       paintFigure(figure);
@@ -3040,7 +3207,9 @@
       var hold = document.querySelector("#figure-hold");
       if (hold) hold.textContent = "Continue";
       stopObsTimer();
-      var next = Math.max(0, Math.min(notes.length - 1, figureObsIndex + direction));
+      var next = figureObsIndex + direction;
+      while (next >= 0 && next < notes.length && !notes[next].at) next += direction;
+      if (next < 0 || next >= notes.length) return;
       showObservation(next);
     }
 
@@ -3132,10 +3301,11 @@
       }
       reader.playing = true;
       pauseExpanded = false;
+      showStartPrompt(false);
       paceClock.mark = Date.now();
       refreshControls();
       renderPauseContext();
-      setStatus("Playing at " + speedInput.value + " words per minute.");
+      setStatus(readingStatus());
       track("reading_started", {
         wpm: Number(speedInput.value),
         word_count: reader.tokens.length,
@@ -3609,7 +3779,9 @@
         if (shouldRead) {
           pendingMode = null;
           showRead("document");
-          play();
+          var where = reader.index > 0 ? "Back at your last place. " : "";
+          setStatus(where + "Pick one to start.");
+          showStartPrompt(true);
           return;
         }
         var next = pendingMode;
