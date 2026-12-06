@@ -82,11 +82,11 @@
 
 **What we checked today**
 
-1. **Live hosting.** `GET` on the Product Page and `/demo/` both returned HTTP 200. The served HTML matched git object `1ecdb15` (`docs/index.html` and `docs/demo/index.html`). Last-Modified header: `Tue, 01 Dec 2026 19:29:11 GMT`.
-2. **Deploy log.** GitHub Actions run [46726729986](https://github.com/building-with-ai-f26/jf5547-flashread/actions/runs/46726729986) built and deployed `1ecdb15` in 41 seconds (19:28:37Z–19:29:18Z). Environment: `github-pages`.
-3. **Secrets in Git.** All 38 reachable commits were searched for OpenRouter (`sk-or-v1-` + hex) and private PostHog (`phx_`) signatures. No matches. Commits touching `.env` or `**/.env`: 0. Root `.env` is gitignored.
+1. **Live hosting.** `GET` on the Product Page and `/demo/` both returned HTTP 200 after ship commit `3208857`. The served HTML matched that commit. After the timed rollback, the Product Page no longer contained the probe marker.
+2. **Deploy log.** GitHub Actions run [47700967900](https://github.com/building-with-ai-f26/jf5547-flashread/actions/runs/47700967900) built and deployed `3208857` in 35 seconds (20:58:57Z). Environment: `github-pages`. Restore deploy: [47701603898](https://github.com/building-with-ai-f26/jf5547-flashread/actions/runs/47701603898).
+3. **Secrets in Git.** Reachable commits were searched for OpenRouter (`sk-or-v1-` + hex) and private PostHog (`phx_`) signatures. No matches. Commits touching `.env` or `**/.env`: 0. Root `.env` is gitignored.
 4. **Spending cap.** Still the November 23 report: $25 monthly on the OpenRouter account UI. The dashboard was not opened on December 6.
-5. **Rollback.** Timed on `main` after this Build 5 push: a one-line probe commit is deployed, then reverted. The clock and the live HTML check are recorded in the Build 5 log once the Pages workflow finishes.
+5. **Rollback.** Probe `247791a` was deployed, then reverted as `3bbf42b`. Clock start: revert push 16:04:44 New York time. Live Product Page lost the marker at 16:05:31. **47 seconds.**
 
 **Public workflow**
 
